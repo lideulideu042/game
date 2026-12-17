@@ -98,11 +98,13 @@
         <img
           id="rules-art"
           src="assets/maps/rules.png"
-          alt="게임 설명. 하트 3개, 제한 시간 100초"
+          alt="게임 설명"
         />
         <p class="goal">
           목표 : 비밀번호 4자리를 모아<br />관리실에서 탈출하기!
         </p>
+        <p class="life">라이프 : 3개 (선생님에게 잡히면 −1)</p>
+        <p class="limit">제한시간 : 01:40 (100초)</p>
         <p class="quiz-info">
           퀴즈 : 2층과 1층에 각 2개<br />정답마다 숫자 1개 획득!
         </p>
@@ -137,6 +139,7 @@
     <dialog id="password-dialog" aria-label="관리실 비밀번호">
       <form id="password-form" class="art">
         <img src="assets/maps/management.png" alt="관리실" />
+        <span class="code-title">비밀번호 입력</span>
         <input
           id="password-input"
           placeholder="····"
@@ -1234,7 +1237,7 @@
           ctx.fillRect(obj.x - 8, y - 9, 16, 16);
           ctx.fillStyle = "#522337";
           ctx.textAlign = "center";
-          ctx.font = "bold 14px sans-serif";
+          ctx.font = "800 14px NanumSquareRound, sans-serif";
           ctx.fillText(
             near === obj || obj.type !== "quiz" ? "E" : "?",
             obj.x,

@@ -1,7 +1,4 @@
-@font-face {
-  font-family: DOS;
-  src: url("../chapter1/fonts/myfont.ttf");
-}
+@import url("fonts/ui.css");
 * {
   box-sizing: border-box;
 }
@@ -22,9 +19,8 @@ body {
   display: grid;
   place-items: center;
   color: var(--ink);
-  font:
-    bold min(1.26vw, 2.16vh, 20px) / 1.3 DOS,
-    sans-serif;
+  font-size: min(1.26vw, 2.16vh, 20px);
+  line-height: 1.3;
   background:
     radial-gradient(#fff 1px, transparent 2px) 0 0 / 61px 57px,
     radial-gradient(#ccfff9 1.5px, transparent 2px) 20px 12px / 107px 89px,
@@ -340,13 +336,17 @@ dialog p {
 .paused .rules {
   display: none;
 }
+/* Set the text above the lettering in the paper and keycap artwork. */
 .rules p {
+  color: #15121a;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
   position: absolute;
   margin: 0;
   background: #fff5f3;
   left: 22%;
   right: 25%;
-  font-size: 3.1cqw;
+  font-size: 3.15cqw;
   line-height: 1.37;
   text-align: left;
   padding-left: 2%;
@@ -354,6 +354,19 @@ dialog p {
 .rules .goal {
   top: 21%;
   height: 17%;
+}
+.rules .life,
+.rules .limit {
+  display: flex;
+  align-items: center;
+  height: 11%;
+}
+.rules .life {
+  top: 39.5%;
+  right: 24.5%;
+}
+.rules .limit {
+  top: 52%;
 }
 .rules .quiz-info {
   top: 65%;
@@ -379,6 +392,14 @@ dialog p {
   width: 20%;
   height: 15%;
 }
+.code-title {
+  position: absolute;
+  inset: 15% 9% auto 59%;
+  background: #f6f6fa;
+  color: #17111b;
+  font-size: 3.8cqw;
+  line-height: 1.6;
+}
 #password-input {
   position: absolute;
   top: 27%;
@@ -403,6 +424,14 @@ dialog p {
 #number-pad button {
   position: static;
 }
+#number-pad button:not(:nth-child(10)) {
+  border: 0.44cqw solid #543449;
+  border-radius: 1.6cqw;
+  background: #fff;
+  color: #201627;
+  font-size: 4.1cqw;
+  box-shadow: inset 0 -0.6cqw #e7e3ed;
+}
 #number-pad button:nth-child(10) {
   color: var(--ink);
   background: #ffd67b;
@@ -416,7 +445,17 @@ dialog p {
   width: 8%;
   height: 14%;
 }
+#play-button,
 #submit-code {
+  color: #291a13;
+  background: linear-gradient(#ffe895, #ffcd45 85%, #e39021 85%);
+  border: 0.35cqw solid #3e2032;
+  border-radius: 2.8cqw;
+  font-size: 4.1cqw;
+}
+#submit-code {
+  font-size: 3.2cqw;
+  border-radius: 2cqw;
   right: 8%;
   bottom: 8%;
   width: 10%;

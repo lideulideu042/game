@@ -1,7 +1,7 @@
 {
   "sources": {
-    "62a13278-937f-483d-b1a3-7d4f2546dbeb.png": "446c67974cbe182961fab6a712692035440d31dc9a654886b69b2f169a05d5cb",
-    "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png": "e70e5584b2b5f00bcc46ee6c7dcff7e4a9f884f239bf587293b53450f3501dba"
+    "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png": "e70e5584b2b5f00bcc46ee6c7dcff7e4a9f884f239bf587293b53450f3501dba",
+    "62a13278-937f-483d-b1a3-7d4f2546dbeb.png": "446c67974cbe182961fab6a712692035440d31dc9a654886b69b2f169a05d5cb"
   },
   "assets": [
     {
@@ -94,11 +94,12 @@
         805
       ],
       "trim": [
-        28,
-        16,
+        27,
+        15,
         223,
         186
-      ]
+      ],
+      "mask": "outside only, preserve fur and enclosed areas"
     },
     {
       "file": "assets/teacher/patrol.png",
@@ -110,11 +111,12 @@
         805
       ],
       "trim": [
-        31,
-        15,
-        246,
-        185
-      ]
+        30,
+        14,
+        247,
+        186
+      ],
+      "mask": "outside only, preserve fur and enclosed areas"
     },
     {
       "file": "assets/teacher/alert.png",
@@ -126,11 +128,12 @@
         805
       ],
       "trim": [
-        7,
+        6,
         13,
         242,
         187
-      ]
+      ],
+      "mask": "outside only, preserve fur and enclosed areas"
     },
     {
       "file": "assets/teacher/chase.png",
@@ -143,10 +146,11 @@
       ],
       "trim": [
         13,
-        14,
-        265,
+        13,
+        266,
         186
-      ]
+      ],
+      "mask": "outside only, preserve fur and enclosed areas"
     },
     {
       "file": "assets/teacher/caught.png",
@@ -162,7 +166,8 @@
         14,
         262,
         187
-      ]
+      ],
+      "mask": "outside only, preserve fur and enclosed areas"
     },
     {
       "file": "assets/maps/main.png",
@@ -221,33 +226,126 @@
         829,
         624
       ],
-      "original_pixel_patches": [
+      "original_pixel_patches": [],
+      "aligned_strips": [
         {
           "target": [
-            348,
-            140,
-            435,
-            218
+            402,
+            141,
+            433,
+            151
           ],
-          "donor": [
-            245,
-            154,
-            300,
-            220
+          "source_x": [
+            437,
+            468
           ]
         },
         {
           "target": [
-            580,
-            120,
-            669,
-            218
+            594,
+            122,
+            636,
+            151
           ],
-          "donor": [
-            245,
-            154,
-            300,
-            220
+          "source_x": [
+            411,
+            453
+          ]
+        },
+        {
+          "target": [
+            353,
+            144,
+            405,
+            151
+          ],
+          "source_x": [
+            536,
+            588
+          ]
+        },
+        {
+          "target": [
+            352,
+            151,
+            431,
+            160
+          ],
+          "source_x": [
+            208,
+            287
+          ]
+        },
+        {
+          "target": [
+            352,
+            160,
+            390,
+            212
+          ],
+          "source_x": [
+            251,
+            289
+          ]
+        },
+        {
+          "target": [
+            390,
+            160,
+            434,
+            212
+          ],
+          "source_x": [
+            532,
+            581
+          ]
+        },
+        {
+          "target": [
+            587,
+            151,
+            643,
+            160
+          ],
+          "source_x": [
+            531,
+            587
+          ]
+        },
+        {
+          "target": [
+            582,
+            160,
+            641,
+            170
+          ],
+          "source_x": [
+            247,
+            304
+          ]
+        },
+        {
+          "target": [
+            582,
+            170,
+            645,
+            214
+          ],
+          "source_x": [
+            247,
+            308
+          ]
+        },
+        {
+          "target": [
+            645,
+            195,
+            660,
+            212
+          ],
+          "source_x": [
+            670,
+            685
           ]
         }
       ]
@@ -261,33 +359,102 @@
         1663,
         624
       ],
-      "original_pixel_patches": [
+      "original_pixel_patches": [],
+      "aligned_strips": [
         {
           "target": [
-            331,
-            148,
-            410,
-            220
+            341,
+            155,
+            406,
+            166
           ],
-          "donor": [
-            410,
-            176,
-            440,
-            220
+          "source_x": [
+            196,
+            270
           ]
         },
         {
           "target": [
-            662,
-            130,
-            748,
-            220
+            341,
+            166,
+            407,
+            218
           ],
-          "donor": [
-            410,
-            176,
-            440,
-            220
+          "source_x": [
+            407,
+            473
+          ]
+        },
+        {
+          "target": [
+            688,
+            132,
+            712,
+            139
+          ],
+          "source_x": [
+            745,
+            721
+          ]
+        },
+        {
+          "target": [
+            681,
+            139,
+            719,
+            151
+          ],
+          "source_x": [
+            746,
+            784
+          ]
+        },
+        {
+          "target": [
+            677,
+            151,
+            722,
+            160
+          ],
+          "source_x": [
+            742,
+            787
+          ]
+        },
+        {
+          "target": [
+            676,
+            160,
+            710,
+            166
+          ],
+          "source_x": [
+            401,
+            435
+          ]
+        },
+        {
+          "target": [
+            710,
+            160,
+            735,
+            166
+          ],
+          "source_x": [
+            230,
+            255
+          ]
+        },
+        {
+          "target": [
+            676,
+            166,
+            746,
+            225
+          ],
+          "source_x": [
+            401,
+            471
           ]
         }
       ]
@@ -301,19 +468,54 @@
         829,
         932
       ],
-      "original_pixel_patches": [
+      "original_pixel_patches": [],
+      "aligned_strips": [
         {
           "target": [
-            375,
-            156,
-            457,
+            386,
+            159,
+            447,
+            165
+          ],
+          "source_x": [
+            317,
+            378
+          ]
+        },
+        {
+          "target": [
+            376,
+            165,
+            454,
+            193
+          ],
+          "source_x": [
+            285,
+            363
+          ]
+        },
+        {
+          "target": [
+            376,
+            193,
+            454,
+            198
+          ],
+          "source_x": [
+            339,
+            378
+          ]
+        },
+        {
+          "target": [
+            381,
+            196,
+            447,
             233
           ],
-          "donor": [
-            345,
-            156,
-            374,
-            233
+          "source_x": [
+            381,
+            332
           ]
         }
       ]
