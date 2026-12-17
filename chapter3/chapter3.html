@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>야자탈출 · Chapter 03</title>
+    <link rel="stylesheet" href="assets/winter.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="heading">
+        <h1>야자탈출 <small>❄ CHAPTER 03</small></h1>
+        <nav>
+          <a href="../main.html#chapters">챕터 선택</a>
+          <button class="primary" id="pause-button" type="button">
+            Ⅱ 메뉴
+          </button>
+        </nav>
+      </header>
+      <section class="hud" aria-label="게임 진행 상황">
+        <div class="hud-item">
+          남은 시간<b id="time-value" role="timer">01:40</b>
+        </div>
+        <div class="hud-item">
+          남은 기회<b id="hearts" aria-label="하트 3개">♥♥♥</b>
+        </div>
+        <div class="hud-item">잡힌 횟수<b id="caught-count">0회</b></div>
+        <div class="hud-item">수집 숫자<b id="code-2">? ? ? ?</b></div>
+      </section>
+      <div class="layout">
+        <section class="stage" aria-label="게임 화면">
+          <div class="stage-bar">
+            <b id="floor-label">2층</b><span id="map-detail">퀴즈 0 / 4</span>
+          </div>
+          <canvas
+            id="game"
+            width="1116"
+            height="460"
+            tabindex="0"
+            aria-label="야자탈출 탑다운 게임. WASD 이동, Shift 달리기, Space 점프, E 상호작용."
+            >Canvas를 지원하는 브라우저를 사용해 주세요.</canvas
+          >
+          <div class="success-popup" id="success-popup" role="status" hidden>
+            <b>정답!</b><span id="success-digit"></span>
+          </div>
+          <div class="stage-note" role="status">
+            <span>★ 힌트</span
+            ><span id="hint">확인을 누르면 100초 타이머가 시작됩니다.</span>
+          </div>
+        </section>
+        <aside class="sidebar">
+          <section class="card">
+            <h2>❄ 탈출 경로</h2>
+            <div class="route-step active" id="route-2">
+              <span>01</span>2층 · 퀴즈 2개
+            </div>
+            <div class="route-step" id="route-1">
+              <span>02</span>1층 · 퀴즈 2개
+            </div>
+            <div class="route-step" id="route-yard">
+              <span>03</span>운동장 · 관리실로
+            </div>
+            <div class="route-step" id="route-management">
+              <span>04</span>관리실 · 비밀번호
+            </div>
+          </section>
+          <section class="card">
+            <h2>★ 달리기 에너지</h2>
+            <div
+              class="meter"
+              role="meter"
+              aria-label="달리기 에너지"
+              aria-valuemin="0"
+              aria-valuemax="3"
+              aria-valuenow="3"
+              id="stamina-meter"
+            >
+              <span id="stamina-bar"></span>
+            </div>
+            <div class="status-line">
+              <span>플레이어</span><span id="state-label">IDLE</span>
+            </div>
+            <div class="status-line">
+              <span>선생님</span><span id="ai-label">대기</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <div class="controls">
+        <span><kbd>WASD</kbd><kbd>↑↓←→</kbd> 이동</span
+        ><span><kbd>Shift</kbd> 달리기</span><span><kbd>Space</kbd> 점프</span
+        ><span><kbd>E</kbd> 상호작용</span><span><kbd>Esc</kbd> 메뉴</span
+        ><span>마우스 좌클릭 · 답안 / 버튼</span>
+      </div>
+    </main>
+    <dialog id="menu-dialog" aria-label="게임 설명 및 메뉴">
+      <div class="rules art">
+        <img
+          id="rules-art"
+          src="assets/maps/rules.png"
+          alt="게임 설명"
+        />
+        <p class="goal">
+          목표 : 비밀번호 4자리를 모아<br />관리실에서 탈출하기!
+        </p>
+        <p class="life">라이프 : 3개 (선생님에게 잡히면 −1)</p>
+        <p class="limit">제한시간 : 01:40 (100초)</p>
+        <p class="quiz-info">
+          퀴즈 : 2층과 1층에 각 2개<br />정답마다 숫자 1개 획득!
+        </p>
+        <button id="play-button" type="button" disabled>확인</button>
+      </div>
+      <div class="pause-only">
+        <h2>일시정지</h2>
+        <p>시간과 선생님의 움직임이 멈췄어요.</p>
+        <button class="primary" id="resume-button">계속하기</button>
+        <button id="menu-restart">다시 시작</button>
+        <a href="../main.html#chapters">챕터 선택</a>
+      </div>
+      <p id="asset-feedback" role="status" hidden></p>
+      <button id="asset-retry" hidden>이미지 다시 불러오기</button>
+      <details id="asset-details" hidden>
+        <summary>필요한 원본 이미지 파일</summary>
+        <ul id="asset-files"></ul>
+      </details>
+    </dialog>
+    <dialog id="quiz-dialog" aria-labelledby="quiz-title">
+      <span class="eyebrow" id="quiz-number"></span>
+      <h2 id="quiz-title"></h2>
+      <p id="quiz-question"></p>
+      <div id="quiz-choices"></div>
+      <p class="feedback" id="quiz-feedback" role="status"></p>
+      <button class="primary" id="quiz-retry" type="button" hidden>
+        다시 풀기</button
+      ><button class="quiet dialog-secondary" id="quiz-close" type="button">
+        나중에 풀기
+      </button>
+    </dialog>
+    <dialog id="password-dialog" aria-label="관리실 비밀번호">
+      <form id="password-form" class="art">
+        <img src="assets/maps/management.png" alt="관리실" />
+        <span class="code-title">비밀번호 입력</span>
+        <input
+          id="password-input"
+          placeholder="····"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]{4}"
+          maxlength="4"
+          autocomplete="off"
+          aria-label="네 자리 비밀번호"
+          aria-describedby="password-feedback"
+          required
+        />
+        <div id="number-pad"></div>
+        <button id="submit-code" type="submit">확인</button>
+        <button id="password-close" type="button">돌아가기</button>
+      </form>
+      <p id="password-help">수집한 숫자 4개를 왼쪽부터 입력하세요.</p>
+      <p id="password-feedback" class="feedback" role="status"></p>
+    </dialog>
+    <dialog id="result-dialog" aria-label="게임 결과">
+      <img id="success-art" src="assets/maps/success.png" alt="탈출 성공!" />
+      <h2 id="result-title">탈출 실패</h2>
+      <p id="result-description"></p>
+      <button class="primary" id="retry-button" type="button">다시하기</button>
+      <a href="../main.html#chapters">챕터 선택</a>
+    </dialog>
+    <script>
+      "use strict";
+      // ── 1. 변경하기 쉬운 게임/이미지 설정 ──
+      const CONFIG = Object.freeze({
+        width: 1116,
+        height: 460,
+        tileSize: 32,
+        duration: 100,
+        walkSpeed: 110,
+        runSpeed: 170,
+        playerRadius: 5,
+        teacherRadius: 6,
+        jumpDuration: 0.5,
+        jumpHeight: 18,
+        interactionDistance: 27,
+        successDuration: 2,
+        caughtDuration: 2,
+        invincibleDuration: 3,
+        staminaMax: 3,
+        detectionRadius: 80,
+        teacherSpeed: 88,
+        loseRadius: 125,
+      });
+      const STATES = Object.freeze({
+        IDLE: "IDLE",
+        MOVE: "MOVE",
+        JUMP: "JUMP",
+        CAUGHT: "CAUGHT",
+        QUIZ_SUCCESS: "QUIZ_SUCCESS",
+      });
+      // 원본에서 배경만 제거한 PNG만 사용합니다. 이미지가 없으면 시작을 차단합니다.
+      const ASSET_PATHS = {
+        player: {
+          idle: "assets/player/idle.png",
+          caught: "assets/player/caught.png",
+          jump: "assets/player/jump.png",
+          walk: "assets/player/walk.png",
+          success: "assets/player/success.png",
+        },
+        teacher: {
+          idle: "assets/teacher/idle.png",
+          alert: "assets/teacher/alert.png",
+          chase: "assets/teacher/chase.png",
+          patrol: "assets/teacher/patrol.png",
+          caught: "assets/teacher/caught.png",
+        },
+        teacherFacesLeft: true,
+      };
+      const QUIZZES = [
+        {
+          id: 0,
+          slot: 0,
+          floor: "2",
+          room: "음악실",
+          question: "보통 1기압에서 물은 몇 °C에 끓을까요?",
+          answers: ["0°C", "50°C", "100°C", "200°C"],
+          correct: 2,
+          digit: "7",
+        },
+        {
+          id: 1,
+          slot: 1,
+          floor: "2",
+          room: "1학년 9반",
+          question: "식물이 광합성에 사용하는 기체는?",
+          answers: ["산소", "이산화 탄소", "수소", "헬륨"],
+          correct: 1,
+          digit: "6",
+        },
+        {
+          id: 2,
+          slot: 2,
+          floor: "1",
+          room: "과학실",
+          question: "전류의 세기를 나타내는 단위는?",
+          answers: ["암페어", "미터", "초", "켈빈"],
+          correct: 0,
+          digit: "4",
+        },
+        {
+          id: 3,
+          slot: 3,
+          floor: "1",
+          room: "매점",
+          question: "지구가 태양 주위를 도는 데 걸리는 시간은?",
+          answers: ["하루", "한 달", "6개월", "약 1년"],
+          correct: 3,
+          digit: "2",
+        },
+      ];
+      const ORDINALS = ["첫 번째", "두 번째", "세 번째", "네 번째"];
+      const MAPS = {
+        2: {
+          id: "2",
+          name: "2층",
+          width: 821,
+          height: 230,
+          image: "assets/maps/2f.png",
+          spawn: { x: 145, y: 195 },
+          rooms: [],
+          obstacles: [
+            { x: 0, y: 0, w: 821, h: 57 },
+            { x: 108, y: 0, w: 17, h: 189 },
+            { x: 317, y: 0, w: 15, h: 144 },
+            { x: 508, y: 0, w: 14, h: 142 },
+            { x: 690, y: 0, w: 18, h: 147 },
+            { x: 181, y: 69, w: 68, h: 79 },
+            { x: 147, y: 85, w: 31, h: 63 },
+            { x: 361, y: 105, w: 122, h: 34 },
+            { x: 551, y: 105, w: 126, h: 33 },
+            { x: 717, y: 0, w: 104, h: 140 },
+          ],
+          objects: [
+            {
+              id: "q0",
+              type: "quiz",
+              quizId: 0,
+              x: 270,
+              y: 176,
+              label: "음악실 과학 퀴즈",
+            },
+            {
+              id: "q1",
+              type: "quiz",
+              quizId: 1,
+              x: 612,
+              y: 178,
+              label: "1학년 9반 과학 퀴즈",
+            },
+            {
+              id: "stairs",
+              type: "stairs",
+              target: "1",
+              x: 67,
+              y: 198,
+              label: "계단 · 1층",
+            },
+          ],
+        },
+        1: {
+          id: "1",
+          name: "1층",
+          width: 818,
+          height: 230,
+          image: "assets/maps/1f.png",
+          spawn: { x: 141, y: 195 },
+          rooms: [],
+          obstacles: [
+            { x: 0, y: 0, w: 818, h: 52 },
+            { x: 91, y: 0, w: 16, h: 188 },
+            { x: 276, y: 0, w: 15, h: 149 },
+            { x: 442, y: 0, w: 14, h: 148 },
+            { x: 608, y: 0, w: 16, h: 145 },
+            { x: 127, y: 75, w: 130, h: 68 },
+            { x: 315, y: 105, w: 115, h: 43 },
+            { x: 482, y: 88, w: 104, h: 119 },
+            { x: 646, y: 79, w: 142, h: 64 },
+          ],
+          objects: [
+            {
+              id: "q2",
+              type: "quiz",
+              quizId: 2,
+              x: 382,
+              y: 179,
+              label: "과학실 과학 퀴즈",
+            },
+            {
+              id: "q3",
+              type: "quiz",
+              quizId: 3,
+              x: 700,
+              y: 178,
+              label: "매점 과학 퀴즈",
+            },
+            {
+              id: "stairs",
+              type: "return",
+              target: "2",
+              x: 61,
+              y: 198,
+              label: "계단 · 2층",
+            },
+            {
+              id: "exit",
+              type: "stairs",
+              target: "yard",
+              x: 786,
+              y: 207,
+              label: "학교 출입구 · 운동장",
+            },
+          ],
+        },
+        yard: {
+          id: "yard",
+          name: "운동장",
+          width: 821,
+          height: 234,
+          image: "assets/maps/yard.png",
+          spawn: { x: 150, y: 208 },
+          rooms: [],
+          obstacles: [
+            { x: 0, y: 0, w: 821, h: 37 },
+            { x: 0, y: 38, w: 147, h: 132 },
+            { x: 264, y: 0, w: 300, h: 35 },
+            { x: 588, y: 56, w: 41, h: 103 },
+            { x: 681, y: 0, w: 140, h: 60 },
+            { x: 670, y: 120, w: 151, h: 114 },
+            { x: 195, y: 90, w: 12, h: 67 },
+            { x: 520, y: 90, w: 12, h: 67 },
+          ],
+          objects: [
+            {
+              id: "management",
+              type: "password",
+
+              x: 747,
+              y: 99,
+              label: "관리실 비밀번호 장치",
+            },
+          ],
+        },
+      };
+      MAPS["2"].obstacles.push({ x: 155, y: 207, w: 78, h: 15, low: true });
+      MAPS["1"].obstacles.push({ x: 196, y: 207, w: 78, h: 15, low: true });
+      // Each patrol starts at the stairs, walks to the far end and returns.
+      const PATROLS = {
+        2: [
+          { x: 67, y: 198 },
+          { x: 740, y: 196 },
+        ],
+        1: [
+          { x: 61, y: 198 },
+          { x: 320, y: 196 },
+          { x: 464, y: 216 },
+          { x: 602, y: 216 },
+          { x: 740, y: 182 },
+        ],
+      };
+      // ── 2. 상태 관리. setTimeout으로 캐릭터 상태를 덮어쓰지 않습니다. ──
+      const canvas = document.getElementById("game"),
+        ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      const keys = new Set(),
+        $ = (id) => document.getElementById(id);
+      const game = {
+        phase: "ready",
+        map: "2",
+        elapsed: 0,
+        lastFrame: 0,
+        hearts: 3,
+        caughtCount: 0,
+        solved: new Set(),
+        activeQuiz: null,
+        caughtAt: 0,
+        message: "",
+        messageUntil: 0,
+        player: {
+          ...MAPS["2"].spawn,
+          state: STATES.IDLE,
+          stateSince: 0,
+          facing: "down",
+          moving: false,
+          running: false,
+          jumpTime: null,
+          successUntil: 0,
+          invincibleUntil: 0,
+          stamina: 3,
+          exhausted: false,
+        },
+        teacher: null,
+        camera: { x: 0, y: 0 },
+        successPopupUntil: 0,
+        successDigit: null,
+      };
+      const playerImages = {},
+        teacherImages = {},
+        mapImages = {};
+      let assetsReady = false,
+        missingAssets = [];
+      async function loadOriginalAssets(retry = false) {
+        assetsReady = false;
+        $("play-button").disabled = true;
+        $("asset-feedback").textContent = "원본 캐릭터 PNG를 확인하고 있어요.";
+        const entries = [
+          ...Object.entries(ASSET_PATHS.player).map(([name, path]) => ({
+            name,
+            path,
+            target: playerImages,
+          })),
+          ...Object.entries(ASSET_PATHS.teacher).map(([name, path]) => ({
+            name,
+            path,
+            target: teacherImages,
+          })),
+        ];
+        entries.push(
+          ...Object.values(MAPS).map((map) => ({
+            name: map.id,
+            path: map.image,
+            target: mapImages,
+          })),
+        );
+        const results = await Promise.all(
+          entries.map(async (entry) => {
+            const image = new Image();
+            entry.target[entry.name] = image;
+            image.src = entry.path + (retry ? `?reload=${Date.now()}` : "");
+            try {
+              await image.decode();
+              return null;
+            } catch {
+              return entry.path;
+            }
+          }),
+        );
+        missingAssets = results.filter(Boolean);
+        $("asset-files").replaceChildren(
+          ...missingAssets.map((path) => {
+            const item = document.createElement("li");
+            item.textContent = path;
+            return item;
+          }),
+        );
+        $("asset-details").hidden = missingAssets.length === 0;
+        assetsReady = missingAssets.length === 0;
+        $("play-button").disabled = !assetsReady;
+        if (assetsReady && game.phase === "ready") $("play-button").focus();
+        $("asset-retry").hidden = $("asset-feedback").hidden = assetsReady;
+        $("asset-feedback").textContent = assetsReady
+          ? ""
+          : "필요한 이미지를 불러오지 못했어요.";
+      }
+      $("asset-retry").addEventListener("click", () =>
+        loadOriginalAssets(true),
+      );
+      const assetsPromise = loadOriginalAssets();
+      function newTeacher() {
+        return {
+          map: "2",
+          x: 600,
+          y: 196,
+          mode: "PATROL",
+          waypoint: 1,
+          direction: 1,
+          facing: "right",
+          path: [],
+        };
+      }
+      game.teacher = newTeacher();
+      function setState(state, now) {
+        if (game.player.state !== state) {
+          game.player.state = state;
+          game.player.stateSince = now;
+        }
+      }
+      function clearInput() {
+        keys.clear();
+        game.player.moving = false;
+        game.player.running = false;
+      }
+      function resolveState(now) {
+        const p = game.player;
+        if (
+          game.phase === "caught" ||
+          (game.phase === "failed" && game.hearts === 0)
+        )
+          return setState(STATES.CAUGHT, now);
+        if (p.jumpTime !== null) return setState(STATES.JUMP, now);
+        if (p.moving) return setState(STATES.MOVE, now);
+        if (now < p.successUntil) return setState(STATES.QUIZ_SUCCESS, now);
+        setState(STATES.IDLE, now);
+      }
+      function say(message, seconds = 2.5) {
+        game.message = message;
+        game.messageUntil = performance.now() / 1000 + seconds;
+      }
+      function closeDialogs() {
+        document
+          .querySelectorAll("dialog[open]")
+          .forEach((dialog) => dialog.close());
+      }
+      function focusGame() {
+        canvas.focus({ preventScroll: true });
+      }
+      function resetGame() {
+        if (!assetsReady) return;
+        closeDialogs();
+        clearInput();
+        Object.assign(game, {
+          phase: "playing",
+          map: "2",
+          elapsed: 0,
+          lastFrame: performance.now(),
+          hearts: 3,
+          caughtCount: 0,
+          solved: new Set(),
+          activeQuiz: null,
+          caughtAt: 0,
+          message: "",
+          messageUntil: 0,
+          teacher: newTeacher(),
+          successPopupUntil: 0,
+          successDigit: null,
+        });
+        Object.assign(game.player, MAPS["2"].spawn, {
+          state: STATES.IDLE,
+          stateSince: performance.now() / 1000,
+          facing: "down",
+          moving: false,
+          running: false,
+          jumpTime: null,
+          successUntil: 0,
+          invincibleUntil: 0,
+          stamina: CONFIG.staminaMax,
+          exhausted: false,
+        });
+        snapCamera();
+        focusGame();
+      }
+      function openMenu() {
+        if (game.phase !== "playing") return;
+        game.phase = "paused";
+        clearInput();
+        $("menu-dialog").classList.add("paused");
+        $("menu-dialog").showModal();
+        $("resume-button").focus();
+      }
+      function resumeGame() {
+        if (!assetsReady) return;
+        closeDialogs();
+        game.phase = "playing";
+        game.lastFrame = performance.now();
+        clearInput();
+        focusGame();
+      }
+      function finish(kind) {
+        game.phase = kind;
+        clearInput();
+        game.player.jumpTime = null;
+        closeDialogs();
+        const won = kind === "escaped";
+        $("success-art").hidden = !won;
+        const reason = won
+          ? "관리실 탈출문을 열었어요."
+          : game.hearts === 0
+            ? "하트 3개를 모두 잃었어요."
+            : "시간이 다 됐어요.";
+        $("result-description").textContent =
+          reason +
+          "\n" +
+          `소요 시간 ${game.elapsed.toFixed(1)}초 · 잡힌 횟수 ${game.caughtCount}회`;
+        $("result-dialog").showModal();
+      }
+      function enterMap(id) {
+        game.map = id;
+        clearInput();
+        Object.assign(game.player, MAPS[id].spawn, {
+          jumpTime: null,
+          successUntil: 0,
+          facing: "down",
+        });
+        snapCamera();
+        say(
+          id === "yard"
+            ? "오른쪽 위 관리실로 이동하세요."
+            : MAPS[id].name + "에 도착했어요.",
+        );
+        focusGame();
+      }
+      function caught(now) {
+        if (
+          game.phase !== "playing" ||
+          game.elapsed < game.player.invincibleUntil
+        )
+          return;
+        game.hearts--;
+        game.caughtCount++;
+        game.caughtAt = game.elapsed;
+        game.phase = "caught";
+        clearInput();
+        Object.assign(game.player, { jumpTime: null, successUntil: 0 });
+        Object.assign(game.teacher, {
+          mode: "RECOVER",
+        });
+        setState(STATES.CAUGHT, now);
+        say("선생님에게 걸렸다!", 2);
+        if (game.hearts <= 0) finish("failed");
+      }
+      // ── 3. 퀴즈 / 비밀번호 / 입력 ──
+      function nearestObject() {
+        return MAPS[game.map].objects
+          .filter(
+            (o) =>
+              Math.hypot(o.x - game.player.x, o.y - game.player.y) <=
+              CONFIG.interactionDistance,
+          )
+          .sort(
+            (a, b) =>
+              Math.hypot(a.x - game.player.x, a.y - game.player.y) -
+              Math.hypot(b.x - game.player.x, b.y - game.player.y),
+          )[0];
+      }
+      function floorComplete(id) {
+        return QUIZZES.filter((q) => q.floor === id).every((q) =>
+          game.solved.has(q.id),
+        );
+      }
+      function interact() {
+        const object = nearestObject();
+        if (!object) return say("조금 더 가까이 다가가서 E를 눌러 주세요.");
+        if (game.player.jumpTime !== null)
+          return say("착지한 다음에 다시 확인해 보세요.");
+        if (object.type === "quiz") {
+          if (game.solved.has(object.quizId))
+            return say(
+              "이미 완료한 방이에요. 숫자는 상단에서 확인할 수 있어요.",
+            );
+          openQuiz(object.quizId);
+        } else if (object.type === "password") openPassword();
+        else if (object.type === "stairs") {
+          if (!floorComplete(game.map))
+            return say("이 층의 퀴즈 2개를 모두 풀어 주세요.");
+          enterMap(object.target);
+        } else if (object.type === "return") enterMap(object.target);
+      }
+      function showQuizChoices() {
+        const quiz = game.activeQuiz,
+          choices = $("quiz-choices");
+        choices.replaceChildren();
+        $("quiz-feedback").textContent = "";
+        $("quiz-retry").hidden = true;
+        quiz.answers.forEach((answer, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "choice";
+          button.textContent = `${index + 1}. ${answer}`;
+          button.addEventListener("click", () => {
+            if (game.phase !== "quiz" || game.solved.has(quiz.id)) return;
+            if (index !== quiz.correct) {
+              choices.replaceChildren();
+              const cross = document.createElement("span");
+              cross.className = "cross";
+              cross.textContent = "✕";
+              choices.append(cross);
+              $("quiz-feedback").textContent = "아쉬워요! 다시 풀어 보세요.";
+              $("quiz-retry").hidden = false;
+              $("quiz-retry").focus();
+              return;
+            }
+            game.solved.add(quiz.id);
+            game.successDigit = quiz.digit;
+            game.successPopupUntil =
+              performance.now() / 1000 + CONFIG.successDuration;
+            resumeGame();
+            game.player.invincibleUntil = Math.max(
+              game.player.invincibleUntil,
+              game.elapsed + 2.3,
+            );
+            game.player.successUntil =
+              performance.now() / 1000 + CONFIG.successDuration;
+            resolveState(performance.now() / 1000);
+            say(`정답! ${ORDINALS[quiz.slot]} 비밀번호는 ${quiz.digit}입니다.`);
+          });
+          choices.append(button);
+        });
+      }
+      function openQuiz(id) {
+        game.activeQuiz = QUIZZES[id];
+        game.phase = "quiz";
+        clearInput();
+        $("quiz-number").textContent =
+          `${MAPS[game.map].name} · ${ORDINALS[game.activeQuiz.slot]} 비밀번호`;
+        $("quiz-title").textContent = game.activeQuiz.room + " 과학 퀴즈";
+        $("quiz-question").textContent = game.activeQuiz.question;
+        showQuizChoices();
+        $("quiz-dialog").showModal();
+      }
+      function openPassword() {
+        game.phase = "password";
+        clearInput();
+        $("password-input").value = "";
+        $("password-feedback").textContent = "";
+        $("password-dialog").showModal();
+        $("password-input").focus();
+      }
+      $("password-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (game.phase !== "password") return;
+        if (game.solved.size !== QUIZZES.length) {
+          $("password-feedback").textContent =
+            "두 층의 퀴즈를 모두 풀어 주세요.";
+          return;
+        }
+        if (
+          $("password-input").value !== QUIZZES.map((q) => q.digit).join("")
+        ) {
+          $("password-feedback").textContent =
+            "비밀번호가 달라요. 수집한 숫자를 확인해 주세요.";
+          return;
+        }
+        finish("escaped");
+      });
+      $("password-input").addEventListener("input", (event) => {
+        event.target.value = event.target.value
+          .replace(/[^0-9]/g, "")
+          .slice(0, 4);
+      });
+      for (const value of [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "지우기",
+        "0",
+      ]) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiet";
+        b.textContent = value;
+        b.onclick = () => {
+          $("password-input").value =
+            value === "지우기"
+              ? $("password-input").value.slice(0, -1)
+              : ($("password-input").value + value).slice(0, 4);
+          $("password-input").focus();
+        };
+        $("number-pad").append(b);
+      }
+      $("resume-button").addEventListener("click", resumeGame);
+      const controlKeys = new Set([
+        "KeyW",
+        "KeyA",
+        "KeyS",
+        "KeyD",
+        "ArrowUp",
+        "ArrowLeft",
+        "ArrowDown",
+        "ArrowRight",
+        "ShiftLeft",
+        "ShiftRight",
+        "Space",
+        "KeyE",
+      ]);
+      const movementKeys = new Set([
+        "KeyW",
+        "KeyA",
+        "KeyS",
+        "KeyD",
+        "ArrowUp",
+        "ArrowLeft",
+        "ArrowDown",
+        "ArrowRight",
+      ]);
+      window.addEventListener("keydown", (event) => {
+        if (event.code === "Escape" && game.phase === "playing") {
+          event.preventDefault();
+          openMenu();
+          return;
+        }
+        const typing = event.target instanceof HTMLInputElement;
+        if (controlKeys.has(event.code) && !typing && game.phase === "playing")
+          event.preventDefault();
+        if (game.phase !== "playing" || typing || !controlKeys.has(event.code))
+          return;
+        const fresh = !keys.has(event.code) && !event.repeat;
+        keys.add(event.code);
+        if (movementKeys.has(event.code) || event.code === "Space")
+          game.player.successUntil = 0;
+        if (event.code === "Space" && fresh && game.player.jumpTime === null) {
+          game.player.jumpStart = { x: game.player.x, y: game.player.y };
+          game.player.jumpTime = 0;
+        }
+        if (event.code === "KeyE" && fresh) interact();
+      });
+      window.addEventListener("keyup", (event) => {
+        if (controlKeys.has(event.code) && game.phase === "playing")
+          event.preventDefault();
+        keys.delete(event.code);
+      });
+      window.addEventListener("blur", () => {
+        clearInput();
+        openMenu();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          clearInput();
+          openMenu();
+        }
+      });
+      $("play-button").addEventListener("click", () =>
+        game.phase === "ready" ? resetGame() : resumeGame(),
+      );
+      $("pause-button").addEventListener("click", openMenu);
+      $("menu-restart").addEventListener("click", resetGame);
+      $("retry-button").addEventListener("click", resetGame);
+      $("quiz-retry").addEventListener("click", showQuizChoices);
+      $("quiz-close").addEventListener("click", resumeGame);
+      $("password-close").addEventListener("click", resumeGame);
+      $("menu-dialog").addEventListener("cancel", (event) => {
+        event.preventDefault();
+        if (game.phase === "paused") resumeGame();
+      });
+      for (const id of ["quiz-dialog", "password-dialog"])
+        $(id).addEventListener("cancel", (event) => {
+          event.preventDefault();
+          resumeGame();
+        });
+      $("result-dialog").addEventListener("cancel", (event) =>
+        event.preventDefault(),
+      );
+      // ── 4. 충돌과 이동. 낮은 벤치는 점프 높이가 충분할 때만 통과. ──
+      function jumpLift() {
+        return game.player.jumpTime === null
+          ? 0
+          : Math.sin((Math.PI * game.player.jumpTime) / CONFIG.jumpDuration) *
+              CONFIG.jumpHeight;
+      }
+      function solids(forTeacher = false) {
+        return MAPS[forTeacher ? game.teacher.map : game.map].obstacles.filter(
+          (o) =>
+            (o.door === undefined || !game.solved.has(o.door)) &&
+            (!o.low || forTeacher || jumpLift() < 14),
+        );
+      }
+      function circleRect(x, y, r, o) {
+        return (
+          Math.hypot(
+            x - Math.max(o.x, Math.min(x, o.x + o.w)),
+            y - Math.max(o.y, Math.min(y, o.y + o.h)),
+          ) < r
+        );
+      }
+      function blocked(x, y, r = CONFIG.playerRadius, forTeacher = false) {
+        const map = MAPS[forTeacher ? game.teacher.map : game.map];
+        if (
+          x - r < 3 ||
+          x + r > map.width - 3 ||
+          y - r < 3 ||
+          y + r > map.height - 3
+        )
+          return true;
+        return solids(forTeacher).some((o) => circleRect(x, y, r, o));
+      }
+      function landPlayer() {
+        const p = game.player;
+        p.jumpTime = null;
+        // 벤치 위에서 멈췄다면 가장 가까운 안전한 가장자리로 착지. 공중에 계속 머물지 않습니다.
+        const obstacle = MAPS[game.map].obstacles.find(
+          (o) => o.low && circleRect(p.x, p.y, CONFIG.playerRadius, o),
+        );
+        if (!obstacle) return;
+        const r = CONFIG.playerRadius + 1,
+          candidates = [
+            { x: obstacle.x - r, y: p.y },
+            { x: obstacle.x + obstacle.w + r, y: p.y },
+            { x: p.x, y: obstacle.y - r },
+            { x: p.x, y: obstacle.y + obstacle.h + r },
+          ];
+        candidates.sort(
+          (a, b) =>
+            Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y),
+        );
+        const safe = candidates.find((v) => !blocked(v.x, v.y)) || p.jumpStart;
+        if (safe) Object.assign(p, safe);
+      }
+      function moveEntity(entity, dx, dy, speed, dt, r, teacher = false) {
+        let x = entity.x + dx * speed * dt,
+          y = entity.y + dy * speed * dt;
+        if (!blocked(x, entity.y, r, teacher)) entity.x = x;
+        if (!blocked(entity.x, y, r, teacher)) entity.y = y;
+      }
+      function segmentHitsRect(x1, y1, x2, y2, rect) {
+        let near = 0,
+          far = 1;
+        for (const [start, delta, min, max] of [
+          [x1, x2 - x1, rect.x, rect.x + rect.w],
+          [y1, y2 - y1, rect.y, rect.y + rect.h],
+        ]) {
+          if (Math.abs(delta) < 0.000001) {
+            if (start < min || start > max) return false;
+          } else {
+            const a = (min - start) / delta,
+              b = (max - start) / delta;
+            near = Math.max(near, Math.min(a, b));
+            far = Math.min(far, Math.max(a, b));
+            if (near > far) return false;
+          }
+        }
+        return true;
+      }
+      function lineClear(a, b, padding = 0) {
+        return !solids(true).some((o) =>
+          segmentHitsRect(a.x, a.y, b.x, b.y, {
+            x: o.x - padding,
+            y: o.y - padding,
+            w: o.w + padding * 2,
+            h: o.h + padding * 2,
+          }),
+        );
+      }
+      // Find a clear route around furniture if a chase ends away from the corridor.
+      function findPath(from, to) {
+        const radius = CONFIG.teacherRadius;
+        if (lineClear(from, to, radius)) return [to];
+        const cell = 8;
+        const start = {
+          x: Math.round(from.x / cell) * cell,
+          y: Math.round(from.y / cell) * cell,
+        };
+        const queue = [start],
+          visited = new Set([start.y * 1024 + start.x]);
+        for (let i = 0; i < queue.length; i++) {
+          const node = queue[i];
+          if (lineClear(node, to, radius)) {
+            const path = [to];
+            for (let p = node; p.parent; p = p.parent) path.unshift(p);
+            return path;
+          }
+          for (const [dx, dy] of [
+            [cell, 0],
+            [-cell, 0],
+            [0, cell],
+            [0, -cell],
+          ]) {
+            const x = node.x + dx,
+              y = node.y + dy,
+              key = y * 1024 + x;
+            if (visited.has(key) || blocked(x, y, radius, true)) continue;
+            visited.add(key);
+            queue.push({ x, y, parent: node });
+          }
+        }
+        return [];
+      }
+      function advancePatrol(t) {
+        const route = PATROLS[t.map];
+        if (t.waypoint === 0) {
+          t.map = t.map === "2" ? "1" : "2";
+          Object.assign(t, PATROLS[t.map][0]);
+          t.direction = 1;
+        } else if (t.waypoint === route.length - 1) {
+          t.direction = -1;
+        }
+        t.waypoint += t.direction;
+        t.path = [];
+      }
+      function updateTeacher(dt) {
+        const t = game.teacher,
+          p = game.player;
+        const range =
+          t.mode === "CHASE" ? CONFIG.loseRadius : CONFIG.detectionRadius;
+        const seen =
+          t.map === game.map &&
+          game.elapsed >= p.invincibleUntil &&
+          Math.hypot(t.x - p.x, t.y - p.y) <= range &&
+          lineClear(t, p);
+        const mode = seen ? "CHASE" : "PATROL";
+        if (mode !== t.mode) {
+          if (seen) t.alertUntil = game.elapsed + 0.4;
+          t.mode = mode;
+          t.path = [];
+        }
+        const goal = seen ? p : PATROLS[t.map][t.waypoint];
+        if (!seen && Math.hypot(goal.x - t.x, goal.y - t.y) < 4) {
+          advancePatrol(t);
+          return;
+        }
+        if (seen) t.path = [p];
+        else if (!t.path.length) t.path = findPath(t, goal);
+        const next = t.path[0];
+        if (!next) return;
+        const dx = next.x - t.x,
+          dy = next.y - t.y,
+          len = Math.hypot(dx, dy);
+        if (len < 1) t.path.shift();
+        else {
+          if (Math.abs(dx) > 1) t.facing = dx > 0 ? "right" : "left";
+          moveEntity(
+            t,
+            dx / len,
+            dy / len,
+            Math.min(CONFIG.teacherSpeed, len / dt),
+            dt,
+            CONFIG.teacherRadius,
+            true,
+          );
+        }
+        if (
+          seen &&
+          Math.hypot(t.x - p.x, t.y - p.y) <=
+            CONFIG.teacherRadius + CONFIG.playerRadius
+        )
+          caught(performance.now() / 1000);
+      }
+      function update(dt, now) {
+        if (game.phase === "caught") {
+          if (game.elapsed - game.caughtAt >= CONFIG.caughtDuration) {
+            Object.assign(game.player, MAPS[game.map].spawn, {
+              jumpTime: null,
+              successUntil: 0,
+              invincibleUntil: game.elapsed + CONFIG.invincibleDuration,
+            });
+            const t = game.teacher;
+            const route = PATROLS[t.map];
+            Object.assign(t, route[route.length - 1], {
+              mode: "PATROL",
+              direction: -1,
+              waypoint: route.length - 2,
+              path: [],
+            });
+            snapCamera();
+            game.phase = "playing";
+            say("다시 출발! 잠깐 동안 선생님에게 들키지 않아요.");
+          }
+          resolveState(now);
+          return;
+        }
+        if (game.phase !== "playing") {
+          resolveState(now);
+          return;
+        }
+        const p = game.player;
+        let dx =
+            Number(keys.has("KeyD") || keys.has("ArrowRight")) -
+            Number(keys.has("KeyA") || keys.has("ArrowLeft")),
+          dy =
+            Number(keys.has("KeyS") || keys.has("ArrowDown")) -
+            Number(keys.has("KeyW") || keys.has("ArrowUp"));
+        const len = Math.hypot(dx, dy);
+        p.moving = len > 0;
+        if (p.exhausted && p.stamina >= 0.8) p.exhausted = false;
+        p.running =
+          p.moving &&
+          (keys.has("ShiftLeft") || keys.has("ShiftRight")) &&
+          !p.exhausted &&
+          p.stamina > 0;
+        p.stamina = Math.max(
+          0,
+          Math.min(CONFIG.staminaMax, p.stamina + (p.running ? -1 : 0.8) * dt),
+        );
+        if (p.stamina === 0) p.exhausted = true;
+        if (p.jumpTime !== null) {
+          p.jumpTime += dt;
+          if (p.jumpTime >= CONFIG.jumpDuration) landPlayer();
+        }
+        if (len) {
+          dx /= len;
+          dy /= len;
+          p.facing =
+            dx !== 0 ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
+          moveEntity(
+            p,
+            dx,
+            dy,
+            p.running ? CONFIG.runSpeed : CONFIG.walkSpeed,
+            dt,
+            CONFIG.playerRadius,
+          );
+        }
+        updateTeacher(dt);
+        resolveState(now);
+      }
+      function spriteFrame() {
+        const p = game.player;
+        return playerImages[
+          p.state === STATES.CAUGHT
+            ? "caught"
+            : p.state === STATES.JUMP
+              ? "jump"
+              : p.state === STATES.QUIZ_SUCCESS
+                ? "success"
+                : p.state === STATES.MOVE
+                  ? "walk"
+                  : "idle"
+        ];
+      }
+      function teacherFrame() {
+        const t = game.teacher;
+        return teacherImages[
+          t.mode === "RECOVER"
+            ? "caught"
+            : game.phase === "ready"
+              ? "idle"
+              : game.elapsed < t.alertUntil
+                ? "alert"
+                : t.mode === "CHASE"
+                  ? "chase"
+                  : "patrol"
+        ];
+      }
+      function view() {
+        const map = MAPS[game.map],
+          w = CONFIG.width / 2,
+          h = (w * CONFIG.height) / CONFIG.width;
+        return {
+          w,
+          h,
+          zoom: CONFIG.width / w,
+          ox: Math.max(0, (CONFIG.width - (map.width * CONFIG.width) / w) / 2),
+          oy: Math.max(
+            0,
+            (CONFIG.height - (map.height * CONFIG.width) / w) / 2,
+          ),
+        };
+      }
+      function snapCamera() {
+        const m = MAPS[game.map],
+          v = view();
+        game.camera.x = Math.max(
+          0,
+          Math.min(m.width - v.w, game.player.x - v.w / 2),
+        );
+        game.camera.y = Math.max(
+          0,
+          Math.min(m.height - v.h, game.player.y - v.h / 2),
+        );
+      }
+      function updateCamera(dt) {
+        const old = { ...game.camera };
+        snapCamera();
+        const target = { ...game.camera },
+          a = 1 - Math.exp(-8 * dt);
+        game.camera.x = old.x + (target.x - old.x) * a;
+        game.camera.y = old.y + (target.y - old.y) * a;
+      }
+      function drawActor(image, p, height, lift = 0) {
+        if (!image?.naturalWidth) return;
+        ctx.save();
+        ctx.translate(p.x, p.y - lift);
+        if (p.facing === "left") ctx.scale(-1, 1);
+        ctx.drawImage(
+          image,
+          (-height * image.naturalWidth) / image.naturalHeight / 2,
+          -height,
+          (height * image.naturalWidth) / image.naturalHeight,
+          height,
+        );
+        ctx.restore();
+      }
+      function drawMap(now) {
+        const m = MAPS[game.map],
+          v = view();
+        ctx.fillStyle = "#125448";
+        ctx.fillRect(0, 0, CONFIG.width, CONFIG.height);
+        ctx.save();
+        ctx.translate(v.ox, v.oy);
+        ctx.beginPath();
+        ctx.rect(0, 0, m.width * v.zoom, m.height * v.zoom);
+        ctx.clip();
+        ctx.scale(v.zoom, v.zoom);
+        ctx.translate(-game.camera.x, -game.camera.y);
+        ctx.imageSmoothingEnabled = false;
+        if (mapImages[game.map]?.naturalWidth)
+          ctx.drawImage(mapImages[game.map], 0, 0, m.width, m.height);
+        ctx.imageSmoothingEnabled = true;
+        const near = nearestObject();
+        for (const obj of m.objects) {
+          if (obj.type === "quiz" && game.solved.has(obj.quizId)) continue;
+          const y = obj.y - 42 + Math.sin(now * 3) * 2;
+          ctx.fillStyle = "#522337";
+          ctx.fillRect(obj.x - 9, y - 10, 18, 19);
+          ctx.fillStyle = obj.type === "quiz" ? "#ffdf70" : "#a9f4d5";
+          ctx.fillRect(obj.x - 8, y - 9, 16, 16);
+          ctx.fillStyle = "#522337";
+          ctx.textAlign = "center";
+          ctx.font = "800 14px NanumSquareRound, sans-serif";
+          ctx.fillText(
+            near === obj || obj.type !== "quiz" ? "E" : "?",
+            obj.x,
+            y + 4,
+          );
+        }
+        if (game.teacher.map === game.map)
+          drawActor(teacherFrame(), game.teacher, 31);
+        ctx.save();
+        if (game.elapsed < game.player.invincibleUntil)
+          ctx.globalAlpha = Math.sin(now * 22) > 0.1 ? 0.45 : 1;
+        drawActor(spriteFrame(), game.player, 29, jumpLift());
+        ctx.restore();
+        ctx.restore();
+      }
+      function updateUI(now) {
+        const remaining = Math.max(
+          0,
+          Math.ceil(CONFIG.duration - game.elapsed),
+        );
+        $("time-value").textContent =
+          String(Math.floor(remaining / 60)).padStart(2, "0") +
+          ":" +
+          String(remaining % 60).padStart(2, "0");
+        $("hearts").textContent =
+          "♥".repeat(game.hearts) + "♡".repeat(3 - game.hearts);
+        $("caught-count").textContent = game.caughtCount + "회";
+        const digits = QUIZZES.map((q) =>
+          game.solved.has(q.id) ? q.digit : "?",
+        ).join(" ");
+        $("code-2").textContent = digits;
+        $("floor-label").textContent = MAPS[game.map].name;
+        $("map-detail").textContent = `수집 ${game.solved.size}/4`;
+        for (const id of ["2", "1", "yard"]) {
+          $("route-" + id).classList.toggle(
+            "active",
+            game.map === id && !["password", "escaped"].includes(game.phase),
+          );
+          $("route-" + id).classList.toggle(
+            "done",
+            id === "yard"
+              ? ["password", "escaped"].includes(game.phase)
+              : floorComplete(id),
+          );
+        }
+        $("route-management").classList.toggle(
+          "active",
+          game.phase === "password" && game.map === "yard",
+        );
+        $("route-management").classList.toggle(
+          "done",
+          game.phase === "escaped",
+        );
+        $("state-label").textContent =
+          game.elapsed < game.player.invincibleUntil
+            ? "무적"
+            : {
+                IDLE: "대기",
+                MOVE: game.player.running ? "달리기" : "걷기",
+                JUMP: "점프",
+                CAUGHT: "잡힘",
+                QUIZ_SUCCESS: "정답",
+              }[game.player.state];
+        $("ai-label").textContent =
+          game.teacher.map +
+          "층 · " +
+          { PATROL: "순찰", CHASE: "추격", RECOVER: "대기" }[game.teacher.mode];
+        $("stamina-meter").setAttribute(
+          "aria-valuenow",
+          game.player.stamina.toFixed(1),
+        );
+        $("hearts").setAttribute("aria-label", "하트 " + game.hearts + "개");
+        $("stamina-bar").style.width =
+          (game.player.stamina / CONFIG.staminaMax) * 100 + "%";
+        $("pause-button").disabled = game.phase !== "playing";
+        $("success-popup").hidden = now >= game.successPopupUntil;
+        $("success-digit").textContent =
+          "비밀번호 숫자: " + (game.successDigit ?? "");
+        const o = nearestObject();
+        $("hint").textContent =
+          now < game.messageUntil
+            ? game.message
+            : o
+              ? o.label + " · E키로 확인"
+              : game.map === "yard"
+                ? "오른쪽 위 관리실에서 E를 누르세요."
+                : floorComplete(game.map)
+                  ? game.map === "2"
+                    ? "왼쪽 계단으로 이동하세요."
+                    : "오른쪽 출입구로 이동하세요."
+                  : "물음표에 다가가 E를 눌러 퀴즈를 풀어 보세요.";
+      }
+      function frame(timestamp) {
+        const now = timestamp / 1000,
+          delta = game.lastFrame
+            ? Math.max(0, (timestamp - game.lastFrame) / 1000)
+            : 0;
+        game.lastFrame = timestamp;
+        // 타이머는 FPS와 무관한 실제 경과 시간. 퀴즈/비밀번호/잡힘 중에도 흐르고 메뉴에서만 정지.
+        if (["playing", "quiz", "password", "caught"].includes(game.phase)) {
+          game.elapsed = Math.min(CONFIG.duration, game.elapsed + delta);
+          if (game.elapsed >= CONFIG.duration) finish("failed");
+        }
+        // 물리는 최대 0.25초만 처리하고 1/120초 단위로 나눠 벽을 뚫지 않게 합니다.
+        let remaining = Math.min(delta, 0.25);
+        while (remaining > 0) {
+          const dt = Math.min(remaining, 1 / 120);
+          update(dt, now);
+          remaining -= dt;
+        }
+        updateCamera(Math.min(delta, 0.25));
+        drawMap(now);
+        updateUI(now);
+        requestAnimationFrame(frame);
+      }
+      $("menu-dialog").showModal();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
