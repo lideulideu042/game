@@ -10,29 +10,55 @@
       }
       body {
         margin: 0;
-        background: #132744;
-        color: white;
-        font-family: system-ui, sans-serif;
+        background: center / cover url("assets/maps/select.png");
       }
       main {
-        max-width: 1120px;
-        min-height: 100vh;
-        margin: auto;
         display: grid;
-        place-content: center;
-        padding: 24px;
+        height: 100dvh;
+        place-items: center;
+        justify-content: center;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
       }
       .scene {
         position: relative;
-        width: min(1050px, calc(100vw - 48px));
-        margin: auto;
+        width: min(102.9vw, 183dvh);
       }
-      .scene > img {
+      #home {
+        width: min(100vw, 178dvh);
+      }
+      .scene > img:first-child {
         display: block;
         width: 100%;
-        height: auto;
-        border-radius: 20px;
-        image-rendering: auto;
+      }
+      /* The desk is part of the background. Mask only its area. */
+      .desk-cover {
+        position: absolute;
+        inset: 54% 70% 25% 13%;
+        background: linear-gradient(#ffefd7, #ffead3);
+        box-shadow: 0 0 4px 2px #ffecd6;
+      }
+      .white {
+        position: absolute;
+        left: 13.6%;
+        top: 50.6%;
+        width: 16%;
+        height: 29%;
+        object-fit: contain;
+      }
+      .back {
+        position: absolute;
+        bottom: 2%;
+        left: 50%;
+        transform: translateX(-50%);
+        font: bold clamp(12px, 2.2vmin, 24px) sans-serif;
+        color: #fff9df;
+        padding: 0.3em 1em;
+        background: #b62255;
+        border: 2px solid #ffdda0;
+        box-shadow: 0 3px #46153a;
+        border-radius: 0.5em;
+        cursor: pointer;
       }
       .hit {
         position: absolute;
@@ -53,44 +79,23 @@
         height: 22%;
       }
       .chapter {
-        top: 24%;
-        width: 27%;
-        height: 61%;
+        top: 26%;
+        width: 26.6%;
+        height: 55%;
+        border-radius: 14%;
+      }
+      .hit:hover {
+        box-shadow: inset 0 0 1.5vw #ffbd32;
       }
       .ch1 {
-        left: 7%;
+        left: 8.3%;
       }
       .ch2 {
-        left: 37%;
+        left: 36.6%;
       }
       .ch3 {
-        left: 66%;
-      }
-      .back {
-        margin: 18px auto;
-        display: block;
-        background: #fff0bf;
-        color: #573f43;
-        border: 0;
-        border-radius: 9px;
-        padding: 12px 22px;
-        cursor: pointer;
-      }
-      .note {
-        font-size: 12px;
-        text-align: center;
-        color: #e3dabe;
-        max-width: 900px;
-        line-height: 1.8;
-      }
-      .white {
-        position: absolute;
-        left: 14%;
-        top: 54%;
-        width: 15%;
-        height: 27%;
-        object-fit: contain;
-        pointer-events: none;
+        left: 64.8%;
+        width: 27.6%;
       }
       [hidden] {
         display: none !important;
@@ -107,35 +112,32 @@
           게임 시작
         </button>
       </section>
-      <section id="select" hidden>
-        <div class="scene">
-          <img src="assets/maps/select.png" alt="원본 챕터 선택 화면" /><img
-            class="white"
-            src="chapter1/images/player/run1.png"
-            alt="챕터1의 기존 하얀 캐릭터"
-          /><a
-            class="hit chapter ch1"
-            href="chapter1/chapter1.html"
-            aria-label="챕터 1 교실 탈출"
-            >챕터1</a
-          ><a
-            class="hit chapter ch2"
-            href="chapter2.html"
-            aria-label="챕터 2 복도 탈출"
-            >챕터2</a
-          ><a
-            class="hit chapter ch3"
-            href="chapter3.html"
-            aria-label="챕터 3 야자 탈출"
-            >챕터3</a
-          >
-        </div>
+      <section id="select" class="scene" hidden>
+        <img src="assets/maps/select.png" alt="원본 챕터 선택 화면" /><span
+          class="desk-cover"
+        ></span
+        ><img
+          class="white"
+          src="chapter1/images/player/run1.png"
+          alt="챕터1의 기존 하얀 캐릭터"
+        /><a
+          class="hit chapter ch1"
+          href="chapter1/chapter1.html"
+          aria-label="챕터 1 교실 탈출"
+          >챕터1</a
+        ><a
+          class="hit chapter ch2"
+          href="chapter2.html"
+          aria-label="챕터 2 복도 탈출"
+          >챕터2</a
+        ><a
+          class="hit chapter ch3"
+          href="chapter3.html"
+          aria-label="챕터 3 야자 탈출"
+          >챕터3</a
+        >
+
         <button id="back" class="back">시작 화면으로</button>
-        <p class="note">
-          챕터1은 저장소의 기존 하얀 캐릭터를 사용합니다. 응원 전용 포즈와 챕터2
-          베이지색 토끼 원본은 제공된 두 시트에 없어 추가 파일이 필요합니다.
-          챕터2는 원본 선택 화면의 사물 그림을 유지합니다.
-        </p>
       </section>
     </main>
     <script>

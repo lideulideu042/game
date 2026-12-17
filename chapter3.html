@@ -4,649 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>야자탈출 · Chapter 03</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #3d5546;
-        --muted: #81917f;
-        --line: #d7dfc9;
-        --paper: #fffcf2;
-        --green: #68866a;
-        --mint: #e5edce;
-        --gold: #f3db99;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #eef2e5;
-        color: var(--ink);
-        font-family:
-          "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-      }
-      button,
-      input {
-        font: inherit;
-      }
-      button {
-        cursor: pointer;
-      }
-      a {
-        color: inherit;
-      }
-      button:focus-visible,
-      a:focus-visible,
-      canvas:focus-visible,
-      input:focus-visible {
-        outline: 3px solid #deaa61;
-        outline-offset: 4px;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      .shell {
-        max-width: 1240px;
-        margin: auto;
-        padding: 24px 32px;
-      }
-      .topline {
-        display: flex;
-        justify-content: space-between;
-        font-size: 11px;
-        letter-spacing: 0.1em;
-        padding-bottom: 17px;
-        border-bottom: 1px solid var(--line);
-      }
-      .brand {
-        font-weight: 900;
-        color: #68876d;
-      }
-      .topline a {
-        text-decoration: none;
-        color: #849078;
-      }
-      .heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin: 22px 0 20px;
-      }
-      .eyebrow {
-        font-size: 10px;
-        letter-spacing: 0.15em;
-        color: #8b9b77;
-        font-weight: 800;
-      }
-      h1 {
-        margin: 4px 0;
-        font-size: 34px;
-        letter-spacing: -0.05em;
-      }
-      .subtitle {
-        margin: 5px 0 0;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .quiet {
-        background: var(--paper);
-        border: 1px solid #bccbae;
-        border-bottom: 3px solid #bccbae;
-        border-radius: 9px;
-        color: #61795c;
-        padding: 10px 15px;
-        font-size: 12px;
-      }
-      .quiet:hover {
-        background: #fff;
-      }
-      .hud {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-        padding: 17px 22px;
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 13px;
-        margin-bottom: 15px;
-        box-shadow: 0 4px #899d6d0a;
-      }
-      .hud-item {
-        font-size: 10px;
-        letter-spacing: 0.06em;
-        color: var(--muted);
-      }
-      .hud-item b {
-        display: block;
-        font-size: 22px;
-        margin-top: 4px;
-        color: var(--ink);
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.04em;
-      }
-      .hud-item #hearts {
-        color: #d88b86;
-        letter-spacing: 0.12em;
-      }
-      .passwords {
-        display: flex;
-        gap: 14px;
-      }
-      .passwords b {
-        font-size: 17px;
-        letter-spacing: 0.2em;
-      }
-      .hud-item .urgent {
-        color: #cb6d5d;
-      }
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 208px;
-        gap: 18px;
-        align-items: start;
-      }
-      .stage {
-        border: 2px solid #b6c3a2;
-        border-radius: 12px;
-        overflow: hidden;
-        background: #f4ecd6;
-        box-shadow: 0 8px 0 #a7b88e16;
-      }
-      .stage-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 16px;
-        background: #e1e8d0;
-        border-bottom: 1px solid #b6c3a2;
-        font-size: 11px;
-      }
-      .stage-bar b {
-        font-size: 12px;
-      }
-      .stage-bar span {
-        color: #7b8a6e;
-      }
-      canvas {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 25/16;
-        image-rendering: pixelated;
-        outline: none;
-      }
-      .stage-note {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 13px 16px;
-        min-height: 45px;
-        background: var(--paper);
-        font-size: 11px;
-        border-top: 1px solid #d2dbbd;
-      }
-      .stage-note > span:first-child {
-        color: #82956a;
-        font-size: 9px;
-        font-weight: 900;
-        letter-spacing: 0.12em;
-      }
-      .card {
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: #f8faed;
-        padding: 19px;
-        margin-bottom: 14px;
-      }
-      .card h2 {
-        font-size: 14px;
-        margin: 8px 0 17px;
-      }
-      .route-step {
-        font-size: 12px;
-        color: #93a085;
-        padding: 11px 0;
-        border-bottom: 1px dashed #d5dec6;
-      }
-      .route-step:last-child {
-        border: 0;
-      }
-      .route-step.active {
-        color: #486a4f;
-        font-weight: 800;
-      }
-      .route-step.done {
-        color: #a3b78f;
-      }
-      .route-step span {
-        font-size: 10px;
-        display: inline-block;
-        width: 26px;
-      }
-      .tip {
-        font-size: 11px;
-        color: var(--muted);
-        line-height: 1.9;
-      }
-      .meter {
-        height: 6px;
-        background: #e1e6d2;
-        border-radius: 5px;
-        overflow: hidden;
-        margin: 9px 0;
-      }
-      .meter > span {
-        display: block;
-        height: 100%;
-        background: #adbf85;
-        width: 100%;
-      }
-      .status-line {
-        font-size: 10px;
-        display: flex;
-        justify-content: space-between;
-        color: #90a07d;
-        margin-top: 14px;
-      }
-      .controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 13px 21px;
-        font-size: 10px;
-        color: var(--muted);
-        padding: 18px 0;
-      }
-      kbd {
-        font: inherit;
-        padding: 3px 6px;
-        border: 1px solid #c5d0b5;
-        border-bottom-width: 2px;
-        border-radius: 4px;
-        background: #fbfcf5;
-        color: #657d5e;
-        margin-right: 3px;
-      }
-      .footer {
-        display: flex;
-        justify-content: space-between;
-        border-top: 1px solid var(--line);
-        padding-top: 14px;
-        font-size: 10px;
-        color: #95a087;
-      }
-      dialog {
-        width: min(520px, calc(100% - 32px));
-        max-height: calc(100% - 32px);
-        overflow: auto;
-        border: 2px solid #bfcca9;
-        border-radius: 19px;
-        padding: 30px;
-        background: var(--paper);
-        color: var(--ink);
-        box-shadow: 0 20px 80px #40574144;
-      }
-      dialog::backdrop {
-        background: #324e458c;
-        backdrop-filter: blur(5px);
-      }
-      dialog h2 {
-        font-size: 29px;
-        letter-spacing: -0.04em;
-        margin: 10px 0 12px;
-      }
-      dialog p {
-        font-size: 13px;
-        line-height: 1.9;
-        color: #849079;
-      }
-      .primary {
-        display: block;
-        width: 100%;
-        padding: 14px 20px;
-        background: #e3ebc6;
-        border: 1px solid #a7bb84;
-        border-bottom: 4px solid #a7bb84;
-        border-radius: 10px;
-        color: #49643b;
-        font-weight: 800;
-        font-size: 14px;
-      }
-      .primary:hover {
-        background: #edf3d6;
-      }
-      .dialog-secondary {
-        display: block;
-        width: 100%;
-        margin-top: 10px;
-        text-align: center;
-        text-decoration: none;
-      }
-      .help-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        font-size: 11px;
-        margin: 24px 0;
-        color: #82916f;
-      }
-      .choice {
-        display: block;
-        width: 100%;
-        background: #f5f4e6;
-        border: 1px solid #d5daba;
-        border-radius: 8px;
-        padding: 13px 16px;
-        text-align: left;
-        margin: 8px 0;
-        color: #546c49;
-        font-size: 13px;
-      }
-      .choice:hover {
-        background: #eaf0d9;
-        border-color: #a5bc8e;
-      }
-      .feedback {
-        color: #b97864 !important;
-        min-height: 23px;
-      }
-      .small-note {
-        font-size: 10px !important;
-        text-align: center;
-      }
-      .sheet-control {
-        display: block;
-        font-size: 11px;
-        margin: 18px 0;
-        color: #7e8f6e;
-      }
-      .sheet-control input {
-        display: block;
-        font-size: 11px;
-        width: 100%;
-        margin-top: 9px;
-      }
-      .password-input {
-        display: block;
-        width: 100%;
-        border: 2px solid #c6d2af;
-        background: #fffef8;
-        padding: 13px;
-        letter-spacing: 0.5em;
-        text-align: center;
-        font-size: 26px;
-        color: #566c48;
-        border-radius: 10px;
-      }
-      .intro-art {
-        height: 80px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        font-size: 42px;
-        background: linear-gradient(135deg, #e7edd4, #f9eccc);
-        border-radius: 12px;
-        margin-bottom: 22px;
-      }
-      .cross {
-        color: #cc8470;
-        font-size: 30px;
-        display: block;
-        text-align: center;
-      }
-      @media (max-width: 900px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .sidebar {
-          display: flex;
-          gap: 12px;
-        }
-        .card {
-          flex: 1;
-        }
-        .hud {
-          flex-wrap: wrap;
-        }
-        .shell {
-          padding: 20px;
-        }
-        .passwords {
-          gap: 12px;
-        }
-        .sidebar .card:last-child {
-          display: none;
-        }
-      }
-      @media (max-width: 560px) {
-        .shell {
-          padding: 16px 10px;
-        }
-        .hud {
-          padding: 13px;
-          gap: 12px;
-        }
-        .hud-item b {
-          font-size: 19px;
-        }
-        .passwords b {
-          font-size: 14px;
-        }
-        .heading {
-          gap: 12px;
-        }
-        h1 {
-          font-size: 29px;
-        }
-        .subtitle {
-          font-size: 10px;
-        }
-        .sidebar {
-          display: none;
-        }
-        dialog {
-          padding: 23px;
-        }
-        .footer {
-          gap: 14px;
-          font-size: 9px;
-        }
-      }
-      @media (min-width: 901px) and (max-height: 900px) {
-        .shell {
-          max-width: min(1240px, calc((100dvh - 330px) * 1.5625 + 274px));
-          padding: 12px 24px;
-        }
-        .topline {
-          padding-bottom: 10px;
-        }
-        .heading {
-          margin: 12px 0;
-        }
-        h1 {
-          font-size: 28px;
-        }
-        .subtitle {
-          font-size: 11px;
-        }
-        .hud {
-          padding: 10px 16px;
-          margin-bottom: 12px;
-        }
-        .hud-item b {
-          font-size: 20px;
-        }
-        .passwords b {
-          font-size: 15px;
-        }
-        .stage-bar {
-          padding: 10px 14px;
-        }
-        .controls {
-          padding: 12px 0;
-          gap: 9px 13px;
-          font-size: 9px;
-        }
-        .card {
-          padding: 16px;
-        }
-        .sidebar .card:nth-child(2),
-        .footer {
-          display: none;
-        }
-      }
-      body {
-        background: linear-gradient(#1a3159, #254f65);
-        color: #234d46;
-      }
-      .shell {
-        background: #f5fbffee;
-      }
-      .brand {
-        color: #397661;
-      }
-      .stage {
-        position: relative;
-        border-color: #3d7970;
-      }
-      .stage-bar {
-        background: #21614f;
-        color: #fff6cf;
-      }
-      .stage-bar span {
-        color: #d6eee2;
-      }
-      .quiet {
-        background: #fff5d6;
-        border-color: #cfb478;
-      }
-      .primary {
-        background: #f6d589;
-        border-color: #c39149;
-        color: #6b411c;
-      }
-      .hud {
-        border-color: #b4ceca;
-      }
-      .code-strip {
-        display: flex;
-        justify-content: center;
-        gap: 34px;
-        background: #184f4c;
-        color: #eaf7ed;
-        border-radius: 10px;
-        padding: 10px;
-        font-size: 11px;
-      }
-      .code-strip b {
-        letter-spacing: 0.3em;
-        color: #ffe398;
-        margin-left: 12px;
-      }
-      .success-popup {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        padding: 25px 38px;
-        background: #fff7da;
-        border: 4px solid #edbc48;
-        border-radius: 18px;
-        box-shadow: 0 12px 45px #1b3b5580;
-        pointer-events: none;
-        text-align: center;
-        z-index: 2;
-        min-width: 280px;
-      }
-      .success-popup b {
-        display: block;
-        color: #c34c51;
-        font-size: 42px;
-      }
-      .success-popup span {
-        display: block;
-        font-size: 22px;
-        font-weight: 900;
-        color: #32644a;
-        margin-top: 8px;
-      }
-      .intro-art {
-        font-size: 13px;
-        font-weight: 900;
-        letter-spacing: 0.18em;
-        color: #246852;
-        background: linear-gradient(120deg, #e6f1ff, #fae7bc);
-      }
-      button:disabled {
-        cursor: not-allowed;
-        opacity: 0.55;
-      }
-      @media (min-width: 901px) and (max-height: 900px) {
-        .code-strip {
-          padding: 6px;
-        }
-        .shell {
-          max-width: min(1240px, calc((100dvh - 360px) * 1.5625 + 274px));
-        }
-      }
-      @media (min-width: 901px) and (max-height: 900px) {
-        .heading {
-          margin: 7px 0;
-        }
-        .heading .eyebrow,
-        .heading .subtitle {
-          display: none;
-        }
-        h1 {
-          font-size: 26px;
-          margin: 0;
-        }
-        .hud {
-          padding: 8px 14px;
-          margin-bottom: 10px;
-        }
-        .topline {
-          padding-bottom: 8px;
-        }
-      }
-      #asset-details {
-        margin-top: 14px;
-        color: #7e6a54;
-        font-size: 11px;
-      }
-      #asset-files {
-        font: 11px/1.8 monospace;
-        overflow-wrap: anywhere;
-        padding-left: 18px;
-      }
-      .passwords > .hud-item:last-child,
-      .code-strip > span:last-child {
-        display: none;
-      }
-      #game {
-        aspect-ratio: 16/9;
-      }
-      #menu-dialog > img {
-        border-radius: 10px;
-      }
-    </style>
+    <link rel="stylesheet" href="assets/winter.css" />
   </head>
   <body>
     <main class="shell">
-      <nav class="topline">
-        <span class="brand">✿ SCHOOL ESCAPE / CHAPTER 03</span
-        ><a href="main.html#chapters">챕터 선택 ↗</a>
-      </nav>
       <header class="heading">
-        <div>
-          <span class="eyebrow">AFTER THE LAST BELL</span>
-          <h1>야자탈출<span style="color: #b7c68a">.</span></h1>
-          <p class="subtitle">
-            각 맵의 퀴즈 1개씩, 숫자 3개를 모아 관리실에서 탈출하세요!
-          </p>
-        </div>
-        <button class="quiet" id="pause-button" type="button">Ⅱ 메뉴</button>
+        <h1>야자탈출 <small>❄ CHAPTER 03</small></h1>
+        <nav>
+          <a href="main.html#chapters">챕터 선택</a>
+          <button class="primary" id="pause-button" type="button">
+            Ⅱ 메뉴
+          </button>
+        </nav>
       </header>
       <section class="hud" aria-label="게임 진행 상황">
         <div class="hud-item">
@@ -656,21 +25,17 @@
           남은 기회<b id="hearts" aria-label="하트 3개">♥♥♥</b>
         </div>
         <div class="hud-item">잡힌 횟수<b id="caught-count">0회</b></div>
-        <div class="passwords">
-          <div class="hud-item">수집 숫자<b id="code-2">? ? ?</b></div>
-          <div class="hud-item"><b id="code-1">? ? ?</b></div>
-        </div>
+        <div class="hud-item">수집 숫자<b id="code-2">? ? ? ?</b></div>
       </section>
       <div class="layout">
         <section class="stage" aria-label="게임 화면">
           <div class="stage-bar">
-            <b id="floor-label">2층 · 과학 퀴즈와 계단</b
-            ><span id="map-detail">퀴즈 0 / 4</span>
+            <b id="floor-label">2층</b><span id="map-detail">퀴즈 0 / 4</span>
           </div>
           <canvas
             id="game"
-            width="1024"
-            height="576"
+            width="1116"
+            height="460"
             tabindex="0"
             aria-label="야자탈출 탑다운 게임. WASD 이동, Shift 달리기, Space 점프, E 상호작용."
             >Canvas를 지원하는 브라우저를 사용해 주세요.</canvas
@@ -679,41 +44,28 @@
             <b>정답!</b><span id="success-digit"></span>
           </div>
           <div class="stage-note" role="status">
-            <span>GUIDE</span
-            ><span id="hint"
-              >시작 버튼을 누르면 100초 타이머가 시작됩니다.</span
-            >
+            <span>★ 힌트</span
+            ><span id="hint">확인을 누르면 100초 타이머가 시작됩니다.</span>
           </div>
         </section>
         <aside class="sidebar">
           <section class="card">
-            <span class="eyebrow">ESCAPE ROUTE</span>
-            <h2>오늘의 탈출 경로</h2>
+            <h2>❄ 탈출 경로</h2>
             <div class="route-step active" id="route-2">
-              <span>01</span>2층 · 첫 번째 숫자
+              <span>01</span>2층 · 퀴즈 2개
             </div>
             <div class="route-step" id="route-1">
-              <span>02</span>1층 · 두 번째 숫자
+              <span>02</span>1층 · 퀴즈 2개
             </div>
             <div class="route-step" id="route-yard">
-              <span>03</span>운동장 · 마지막 숫자
+              <span>03</span>운동장 · 관리실로
             </div>
             <div class="route-step" id="route-management">
-              <span>04</span>관리실 · 마지막 비밀번호
+              <span>04</span>관리실 · 비밀번호
             </div>
           </section>
           <section class="card">
-            <span class="eyebrow">A LITTLE HELP</span>
-            <p class="tip">
-              문 가까이에서 E를 누르세요. 정답을 맞히면 문이 열려요. 운동장 진입
-              5초 뒤 선생님이 순찰을 시작해요.
-            </p>
-            <p class="tip">
-              낮은 벤치는 점프로 넘을 수 있지만 벽과 울타리는 통과할 수 없어요.
-            </p>
-          </section>
-          <section class="card">
-            <span class="eyebrow">SPRINT ENERGY</span>
+            <h2>★ 달리기 에너지</h2>
             <div
               class="meter"
               role="meter"
@@ -725,7 +77,6 @@
             >
               <span id="stamina-bar"></span>
             </div>
-            <p class="tip">잠깐 달리고, 쉬면서 충전!</p>
             <div class="status-line">
               <span>플레이어</span><span id="state-label">IDLE</span>
             </div>
@@ -741,53 +92,32 @@
         ><span><kbd>E</kbd> 상호작용</span><span><kbd>Esc</kbd> 메뉴</span
         ><span>마우스 좌클릭 · 답안 / 버튼</span>
       </div>
-      <div class="code-strip" aria-label="획득한 비밀번호">
-        <span>수집 숫자 <b id="bottom-code-2">? ? ?</b></span
-        ><span>1층 <b id="bottom-code-1">? ? ?</b></span>
-      </div>
-      <footer class="footer">
-        <span>2F → 1F → PLAYGROUND → MANAGEMENT</span
-        ><span id="asset-status">원본 캐릭터 PNG 확인 중</span>
-      </footer>
     </main>
-    <dialog id="menu-dialog" aria-labelledby="menu-title">
-      <img
-        id="rules-art"
-        src="assets/maps/rules.png"
-        alt="원본 게임 규칙:100초, 하트3개, 맵당 퀴즈1개"
-        style="width: 100%; height: auto"
-      />
-      <span class="eyebrow">CHAPTER 03</span>
-      <h2 id="menu-title">야자탈출</h2>
-      <p id="menu-description">
-        100초 안에 세 맵의 과학 퀴즈를 풀고 오른쪽 관리실의 탈출문을 여세요.
-        퀴즈와 비밀번호 창에서도 시간은 계속 흘러요. 메뉴에서는 일시정지됩니다.
-      </p>
-      <div class="help-grid">
-        <span><kbd>WASD</kbd> / 방향키 · 이동</span
-        ><span><kbd>Shift</kbd> + 이동 · 달리기</span
-        ><span><kbd>Space</kbd> 점프 / 낮은 벤치 넘기</span
-        ><span><kbd>E</kbd> 문 · 계단 · 퀴즈 · 출구</span
-        ><span>마우스 좌클릭 · 답안 선택</span
-        ><span><kbd>Esc</kbd> 메뉴 / 돌아가기</span>
+    <dialog id="menu-dialog" aria-label="게임 설명 및 메뉴">
+      <div class="rules art">
+        <img
+          id="rules-art"
+          src="assets/maps/rules.png"
+          alt="게임 설명. 하트 3개, 제한 시간 100초"
+        />
+        <p class="goal">
+          목표 : 비밀번호 4자리를 모아<br />관리실에서 탈출하기!
+        </p>
+        <p class="quiz-info">
+          퀴즈 : 2층과 1층에 각 2개<br />정답마다 숫자 1개 획득!
+        </p>
+        <button id="play-button" type="button" disabled>확인</button>
       </div>
-      <button class="primary" id="play-button" type="button">게임 시작 →</button
-      ><button
-        class="quiet dialog-secondary"
-        id="menu-restart"
-        type="button"
-        hidden
-      >
-        처음부터 다시 시작</button
-      ><a class="quiet dialog-secondary" href="main.html#chapters"
-        >챕터 선택으로 돌아가기</a
-      ><button id="asset-retry" class="quiet dialog-secondary" type="button">
-        원본 이미지 다시 확인
-      </button>
-      <p id="asset-feedback" class="small-note" role="status">
-        원본 캐릭터 PNG를 확인하고 있어요.
-      </p>
-      <details id="asset-details">
+      <div class="pause-only">
+        <h2>일시정지</h2>
+        <p>시간과 선생님의 움직임이 멈췄어요.</p>
+        <button class="primary" id="resume-button">계속하기</button>
+        <button id="menu-restart">다시 시작</button>
+        <a href="main.html#chapters">챕터 선택</a>
+      </div>
+      <p id="asset-feedback" role="status" hidden></p>
+      <button id="asset-retry" hidden>이미지 다시 불러오기</button>
+      <details id="asset-details" hidden>
         <summary>필요한 원본 이미지 파일</summary>
         <ul id="asset-files"></ul>
       </details>
@@ -804,67 +134,41 @@
         나중에 풀기
       </button>
     </dialog>
-    <dialog id="password-dialog" aria-labelledby="password-title">
-      <span class="eyebrow">PASSWORD CHECK</span>
-      <h2 id="password-title"></h2>
-      <p id="password-help">
-        방에서 얻은 숫자를 첫 번째부터 네 번째 순서로 입력하세요.
-      </p>
-      <img
-        id="password-art"
-        src="assets/maps/management.png"
-        alt="원본 관리실"
-        style="width: 100%; max-height: 260px; object-fit: contain"
-      />
-      <form id="password-form">
-        <label for="password-input" class="eyebrow">세 자리 비밀번호</label
-        ><input
-          class="password-input"
+    <dialog id="password-dialog" aria-label="관리실 비밀번호">
+      <form id="password-form" class="art">
+        <img src="assets/maps/management.png" alt="관리실" />
+        <input
           id="password-input"
+          placeholder="····"
           type="text"
           inputmode="numeric"
-          pattern="[0-9]{3}"
-          maxlength="3"
+          pattern="[0-9]{4}"
+          maxlength="4"
           autocomplete="off"
+          aria-label="네 자리 비밀번호"
           aria-describedby="password-feedback"
           required
         />
-        <p id="password-feedback" class="feedback" role="status"></p>
-        <div
-          id="number-pad"
-          style="
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin: 10px 0;
-          "
-        ></div>
-        <button class="primary" type="submit">확인 →</button>
+        <div id="number-pad"></div>
+        <button id="submit-code" type="submit">확인</button>
+        <button id="password-close" type="button">돌아가기</button>
       </form>
-      <button class="quiet dialog-secondary" id="password-close" type="button">
-        돌아가기
-      </button>
+      <p id="password-help">수집한 숫자 4개를 왼쪽부터 입력하세요.</p>
+      <p id="password-feedback" class="feedback" role="status"></p>
     </dialog>
-    <dialog id="result-dialog" aria-labelledby="result-title">
-      <img
-        id="success-art"
-        src="assets/maps/success.png"
-        alt="원본 탈출 성공 화면"
-        style="width: 100%"
-      /><span class="eyebrow" id="result-caption"></span>
-      <h2 id="result-title"></h2>
+    <dialog id="result-dialog" aria-label="게임 결과">
+      <img id="success-art" src="assets/maps/success.png" alt="탈출 성공!" />
+      <h2 id="result-title">탈출 실패</h2>
       <p id="result-description"></p>
-      <button class="primary" id="retry-button" type="button">재도전 →</button
-      ><a class="quiet dialog-secondary" href="main.html#chapters"
-        >챕터 선택으로 돌아가기</a
-      >
+      <button class="primary" id="retry-button" type="button">다시하기</button>
+      <a href="main.html#chapters">챕터 선택</a>
     </dialog>
     <script>
       "use strict";
       // ── 1. 변경하기 쉬운 게임/이미지 설정 ──
       const CONFIG = Object.freeze({
-        width: 1024,
-        height: 576,
+        width: 1116,
+        height: 460,
         tileSize: 32,
         duration: 100,
         walkSpeed: 110,
@@ -879,6 +183,8 @@
         invincibleDuration: 3,
         staminaMax: 3,
         detectionRadius: 80,
+        teacherSpeed: 88,
+        loseRadius: 125,
       });
       const STATES = Object.freeze({
         IDLE: "IDLE",
@@ -919,6 +225,16 @@
         {
           id: 1,
           slot: 1,
+          floor: "2",
+          room: "1학년 9반",
+          question: "식물이 광합성에 사용하는 기체는?",
+          answers: ["산소", "이산화 탄소", "수소", "헬륨"],
+          correct: 1,
+          digit: "6",
+        },
+        {
+          id: 2,
+          slot: 2,
           floor: "1",
           room: "과학실",
           question: "전류의 세기를 나타내는 단위는?",
@@ -927,17 +243,17 @@
           digit: "4",
         },
         {
-          id: 2,
-          slot: 2,
-          floor: "yard",
-          room: "운동장",
+          id: 3,
+          slot: 3,
+          floor: "1",
+          room: "매점",
           question: "지구가 태양 주위를 도는 데 걸리는 시간은?",
           answers: ["하루", "한 달", "6개월", "약 1년"],
           correct: 3,
           digit: "2",
         },
       ];
-      const ORDINALS = ["첫 번째", "두 번째", "세 번째"];
+      const ORDINALS = ["첫 번째", "두 번째", "세 번째", "네 번째"];
       const MAPS = {
         2: {
           id: "2",
@@ -967,6 +283,14 @@
               x: 270,
               y: 176,
               label: "음악실 과학 퀴즈",
+            },
+            {
+              id: "q1",
+              type: "quiz",
+              quizId: 1,
+              x: 612,
+              y: 178,
+              label: "1학년 9반 과학 퀴즈",
             },
             {
               id: "stairs",
@@ -999,12 +323,20 @@
           ],
           objects: [
             {
-              id: "q1",
+              id: "q2",
               type: "quiz",
-              quizId: 1,
+              quizId: 2,
               x: 382,
               y: 179,
               label: "과학실 과학 퀴즈",
+            },
+            {
+              id: "q3",
+              type: "quiz",
+              quizId: 3,
+              x: 700,
+              y: 178,
+              label: "매점 과학 퀴즈",
             },
             {
               id: "stairs",
@@ -1044,17 +376,9 @@
           ],
           objects: [
             {
-              id: "q2",
-              type: "quiz",
-              quizId: 2,
-              x: 334,
-              y: 133,
-              label: "운동장 과학 퀴즈",
-            },
-            {
               id: "management",
               type: "password",
-              target: "escaped",
+
               x: 747,
               y: 99,
               label: "관리실 비밀번호 장치",
@@ -1064,22 +388,18 @@
       };
       MAPS["2"].obstacles.push({ x: 155, y: 207, w: 78, h: 15, low: true });
       MAPS["1"].obstacles.push({ x: 196, y: 207, w: 78, h: 15, low: true });
+      // Each patrol starts at the stairs, walks to the far end and returns.
       const PATROLS = {
         2: [
-          { x: 600, y: 195 },
-          { x: 740, y: 195 },
-          { x: 450, y: 195 },
+          { x: 67, y: 198 },
+          { x: 740, y: 196 },
         ],
         1: [
-          { x: 300, y: 190 },
-          { x: 350, y: 190 },
-          { x: 270, y: 195 },
-        ],
-        yard: [
-          { x: 550, y: 195 },
-          { x: 630, y: 185 },
-          { x: 645, y: 82 },
-          { x: 551, y: 75 },
+          { x: 61, y: 198 },
+          { x: 320, y: 196 },
+          { x: 464, y: 216 },
+          { x: 602, y: 216 },
+          { x: 740, y: 182 },
         ],
       };
       // ── 2. 상태 관리. setTimeout으로 캐릭터 상태를 덮어쓰지 않습니다. ──
@@ -1096,10 +416,7 @@
         hearts: 3,
         caughtCount: 0,
         solved: new Set(),
-        unlocked: new Set(),
         activeQuiz: null,
-        passwordTarget: null,
-        yardEnteredAt: 0,
         caughtAt: 0,
         message: "",
         messageUntil: 0,
@@ -1173,29 +490,26 @@
         $("asset-details").hidden = missingAssets.length === 0;
         assetsReady = missingAssets.length === 0;
         $("play-button").disabled = !assetsReady;
-        $("asset-status").textContent = assetsReady
-          ? "원본 PNG 캐릭터 적용됨"
-          : "원본 캐릭터 PNG 미준비";
+        if (assetsReady && game.phase === "ready") $("play-button").focus();
+        $("asset-retry").hidden = $("asset-feedback").hidden = assetsReady;
         $("asset-feedback").textContent = assetsReady
-          ? "원본 캐릭터 이미지 3개를 확인했어요."
-          : `원본 이미지 ${missingAssets.length}개가 없어 시작할 수 없어요. 원본 PNG 준비 후 다시 확인해 주세요.`;
+          ? ""
+          : "필요한 이미지를 불러오지 못했어요.";
       }
       $("asset-retry").addEventListener("click", () =>
         loadOriginalAssets(true),
       );
       const assetsPromise = loadOriginalAssets();
-      function newTeacher(map = game.map) {
+      function newTeacher() {
         return {
-          ...PATROLS[map][0],
-          mode: "WAIT",
+          map: "2",
+          x: 600,
+          y: 196,
+          mode: "PATROL",
           waypoint: 1,
-          facing: "left",
-          emotion: "normal",
-          emotionUntil: 0,
-          lastSeen: null,
-          searchWait: 0,
+          direction: 1,
+          facing: "right",
           path: [],
-          repath: 0,
         };
       }
       game.teacher = newTeacher();
@@ -1246,14 +560,11 @@
           hearts: 3,
           caughtCount: 0,
           solved: new Set(),
-          unlocked: new Set(),
           activeQuiz: null,
-          passwordTarget: null,
-          yardEnteredAt: 0,
           caughtAt: 0,
           message: "",
           messageUntil: 0,
-          teacher: newTeacher("2"),
+          teacher: newTeacher(),
           successPopupUntil: 0,
           successDigit: null,
         });
@@ -1276,12 +587,9 @@
         if (game.phase !== "playing") return;
         game.phase = "paused";
         clearInput();
-        $("menu-title").textContent = "잠깐, 쉬어가기";
-        $("menu-description").textContent =
-          "메뉴에서는 시간과 선생님의 움직임이 멈춰요. 준비되면 이어서 탈출하세요.";
-        $("play-button").textContent = "계속하기 →";
-        $("menu-restart").hidden = false;
+        $("menu-dialog").classList.add("paused");
         $("menu-dialog").showModal();
+        $("resume-button").focus();
       }
       function resumeGame() {
         if (!assetsReady) return;
@@ -1298,10 +606,15 @@
         closeDialogs();
         const won = kind === "escaped";
         $("success-art").hidden = !won;
-        $("result-caption").textContent = won ? "ESCAPE COMPLETE" : "TRY AGAIN";
-        $("result-title").textContent = won ? "야자탈출 성공!" : "게임 실패";
+        const reason = won
+          ? "관리실 탈출문을 열었어요."
+          : game.hearts === 0
+            ? "하트 3개를 모두 잃었어요."
+            : "시간이 다 됐어요.";
         $("result-description").textContent =
-          `${won ? "관리실 탈출문을 열었어요." : game.hearts === 0 ? "하트 3개를 모두 잃었어요." : "100초가 지났어요."} 소요 시간 ${game.elapsed.toFixed(1)}초 · 선생님에게 잡힌 횟수 ${game.caughtCount}회`;
+          reason +
+          "\n" +
+          `소요 시간 ${game.elapsed.toFixed(1)}초 · 잡힌 횟수 ${game.caughtCount}회`;
         $("result-dialog").showModal();
       }
       function enterMap(id) {
@@ -1312,10 +625,12 @@
           successUntil: 0,
           facing: "down",
         });
-        game.yardEnteredAt = game.elapsed;
-        game.teacher = newTeacher();
         snapCamera();
-        say(`${MAPS[id].name}에 도착했어요. 과학 퀴즈를 찾아 E를 누르세요.`);
+        say(
+          id === "yard"
+            ? "오른쪽 위 관리실로 이동하세요."
+            : MAPS[id].name + "에 도착했어요.",
+        );
         focusGame();
       }
       function caught(now) {
@@ -1332,8 +647,6 @@
         Object.assign(game.player, { jumpTime: null, successUntil: 0 });
         Object.assign(game.teacher, {
           mode: "RECOVER",
-          emotion: "caught",
-          emotionUntil: game.elapsed + 2,
         });
         setState(STATES.CAUGHT, now);
         say("선생님에게 걸렸다!", 2);
@@ -1341,7 +654,7 @@
       }
       // ── 3. 퀴즈 / 비밀번호 / 입력 ──
       function nearestObject() {
-        const object = MAPS[game.map].objects
+        return MAPS[game.map].objects
           .filter(
             (o) =>
               Math.hypot(o.x - game.player.x, o.y - game.player.y) <=
@@ -1352,16 +665,11 @@
               Math.hypot(a.x - game.player.x, a.y - game.player.y) -
               Math.hypot(b.x - game.player.x, b.y - game.player.y),
           )[0];
-        // 문/출구 상호작용을 우선하고, 가까운 NPC 안내 기능도 유지합니다.
-        if (object) return object;
-        if (
-          game.map === "yard" &&
-          Math.hypot(
-            game.teacher.x - game.player.x,
-            game.teacher.y - game.player.y,
-          ) <= CONFIG.interactionDistance
-        )
-          return { ...game.teacher, type: "npc", label: "라코 선생님" };
+      }
+      function floorComplete(id) {
+        return QUIZZES.filter((q) => q.floor === id).every((q) =>
+          game.solved.has(q.id),
+        );
       }
       function interact() {
         const object = nearestObject();
@@ -1374,22 +682,12 @@
               "이미 완료한 방이에요. 숫자는 상단에서 확인할 수 있어요.",
             );
           openQuiz(object.quizId);
-        } else if (object.type === "password") openPassword(object.target);
+        } else if (object.type === "password") openPassword();
         else if (object.type === "stairs") {
-          const quiz = QUIZZES.find((q) => q.floor === game.map);
-          if (!game.solved.has(quiz.id))
-            return say("이 맵의 퀴즈를 먼저 풀어 숫자를 얻으세요.");
-          game.unlocked.add(game.map);
+          if (!floorComplete(game.map))
+            return say("이 층의 퀴즈 2개를 모두 풀어 주세요.");
           enterMap(object.target);
         } else if (object.type === "return") enterMap(object.target);
-        else if (object.type === "door") {
-          if (game.map === "yard")
-            game.yardReturn = { x: object.x, y: object.y + 20 };
-          enterMap(object.target);
-        } else if (object.type === "exit") finish("escaped");
-        else if (object.type === "inspect") say(object.description);
-        else if (object.type === "npc")
-          say("선생님이 순찰 중이에요. 장애물을 이용해 시선을 피해 보세요.");
       }
       function showQuizChoices() {
         const quiz = game.activeQuiz,
@@ -1443,13 +741,9 @@
         showQuizChoices();
         $("quiz-dialog").showModal();
       }
-      function openPassword(target) {
+      function openPassword() {
         game.phase = "password";
-        game.passwordTarget = target;
         clearInput();
-        $("password-title").textContent = "관리실 · 비밀번호 입력";
-        $("password-help").textContent =
-          "2층 → 1층 → 운동장 순서로 얻은 숫자 3개를 입력하세요.";
         $("password-input").value = "";
         $("password-feedback").textContent = "";
         $("password-dialog").showModal();
@@ -1458,9 +752,9 @@
       $("password-form").addEventListener("submit", (event) => {
         event.preventDefault();
         if (game.phase !== "password") return;
-        if (game.solved.size !== 3) {
+        if (game.solved.size !== QUIZZES.length) {
           $("password-feedback").textContent =
-            "세 맵의 퀴즈를 모두 풀어 주세요.";
+            "두 층의 퀴즈를 모두 풀어 주세요.";
           return;
         }
         if (
@@ -1475,7 +769,7 @@
       $("password-input").addEventListener("input", (event) => {
         event.target.value = event.target.value
           .replace(/[^0-9]/g, "")
-          .slice(0, 3);
+          .slice(0, 4);
       });
       for (const value of [
         "1",
@@ -1498,55 +792,12 @@
           $("password-input").value =
             value === "지우기"
               ? $("password-input").value.slice(0, -1)
-              : ($("password-input").value + value).slice(0, 3);
+              : ($("password-input").value + value).slice(0, 4);
           $("password-input").focus();
         };
         $("number-pad").append(b);
       }
-      $("password-art").onclick = (event) => {
-        if (game.phase !== "password") return;
-        const r = event.target.getBoundingClientRect(),
-          scale = Math.min(r.width / 467, r.height / 283),
-          x = (event.clientX - r.x - (r.width - 467 * scale) / 2) / scale,
-          y = (event.clientY - r.y - (r.height - 283 * scale) / 2) / scale;
-        if (x > 420 && y < 55) {
-          resumeGame();
-          return;
-        }
-        if (x > 380 && y > 225) {
-          $("password-form").requestSubmit();
-          return;
-        }
-        let digit = null;
-        if (x >= 288 && x <= 417 && y >= 120 && y < 218) {
-          const col = x < 333 ? 0 : x < 376 ? 1 : 2,
-            row = y < 153 ? 0 : y < 186 ? 1 : 2;
-          digit = String(row * 3 + col + 1);
-        } else if (x > 330 && x < 379 && y >= 218) digit = "0";
-        else if (x > 270 && x < 330 && y > 235) digit = "지우기";
-        if (digit !== null)
-          [...$("number-pad").children]
-            .find((b) => b.textContent === digit)
-            ?.click();
-      };
-      $("rules-art").onclick = (event) => {
-        const r = event.target.getBoundingClientRect();
-        if (
-          (event.clientX - r.x) / r.width > 0.7 &&
-          (event.clientY - r.y) / r.height > 0.75
-        ) {
-          if (game.phase === "ready") resetGame();
-          else if (game.phase === "paused") resumeGame();
-        }
-      };
-      $("success-art").onclick = (event) => {
-        if (game.phase !== "escaped") return;
-        const r = event.target.getBoundingClientRect();
-        if ((event.clientY - r.y) / r.height > 0.77) {
-          if ((event.clientX - r.x) / r.width < 0.5) resetGame();
-          else location.href = "main.html#chapters";
-        }
-      };
+      $("resume-button").addEventListener("click", resumeGame);
       const controlKeys = new Set([
         "KeyW",
         "KeyA",
@@ -1578,7 +829,7 @@
           return;
         }
         const typing = event.target instanceof HTMLInputElement;
-        if (controlKeys.has(event.code) && !typing && game.phase !== "ready")
+        if (controlKeys.has(event.code) && !typing && game.phase === "playing")
           event.preventDefault();
         if (game.phase !== "playing" || typing || !controlKeys.has(event.code))
           return;
@@ -1636,7 +887,7 @@
               CONFIG.jumpHeight;
       }
       function solids(forTeacher = false) {
-        return MAPS[game.map].obstacles.filter(
+        return MAPS[forTeacher ? game.teacher.map : game.map].obstacles.filter(
           (o) =>
             (o.door === undefined || !game.solved.has(o.door)) &&
             (!o.low || forTeacher || jumpLift() < 14),
@@ -1651,7 +902,7 @@
         );
       }
       function blocked(x, y, r = CONFIG.playerRadius, forTeacher = false) {
-        const map = MAPS[game.map];
+        const map = MAPS[forTeacher ? game.teacher.map : game.map];
         if (
           x - r < 3 ||
           x + r > map.width - 3 ||
@@ -1718,157 +969,97 @@
           }),
         );
       }
-      function teacherSeesPlayer() {
-        const t = game.teacher,
-          p = game.player;
-        return (
-          Math.hypot(t.x - p.x, t.y - p.y) <= CONFIG.detectionRadius &&
-          lineClear(t, p)
-        );
-      }
-      // 순찰/추격 모두 같은 충돌 규칙을 사용. 가려진 위치로 이동할 때는 작은 격자 BFS로 우회.
+      // Find a clear route around furniture if a chase ends away from the corridor.
       function findPath(from, to) {
-        if (lineClear(from, to, CONFIG.teacherRadius)) return [{ ...to }];
-        const cell = 24,
-          cols = Math.ceil((MAPS[game.map].width - 48) / 24),
-          rows = Math.ceil((MAPS[game.map].height - 48) / 24);
-        const grid = (p) => ({
-          x: Math.max(0, Math.min(cols - 1, Math.floor((p.x - 24) / cell))),
-          y: Math.max(0, Math.min(rows - 1, Math.floor((p.y - 24) / cell))),
-        });
-        const center = (p) => ({
-            x: 24 + p.x * cell + cell / 2,
-            y: 24 + p.y * cell + cell / 2,
-          }),
-          start = grid(from),
-          goal = grid(to),
-          id = (p) => p.y * cols + p.x;
+        const radius = CONFIG.teacherRadius;
+        if (lineClear(from, to, radius)) return [to];
+        const cell = 8;
+        const start = {
+          x: Math.round(from.x / cell) * cell,
+          y: Math.round(from.y / cell) * cell,
+        };
         const queue = [start],
-          visited = new Map([[id(start), null]]);
-        let reached = null;
-        for (let head = 0; head < queue.length; head++) {
-          const node = queue[head];
-          if (node.x === goal.x && node.y === goal.y) {
-            reached = node;
-            break;
+          visited = new Set([start.y * 1024 + start.x]);
+        for (let i = 0; i < queue.length; i++) {
+          const node = queue[i];
+          if (lineClear(node, to, radius)) {
+            const path = [to];
+            for (let p = node; p.parent; p = p.parent) path.unshift(p);
+            return path;
           }
           for (const [dx, dy] of [
-            [1, 0],
-            [-1, 0],
-            [0, 1],
-            [0, -1],
+            [cell, 0],
+            [-cell, 0],
+            [0, cell],
+            [0, -cell],
           ]) {
-            const next = { x: node.x + dx, y: node.y + dy };
-            if (
-              next.x < 0 ||
-              next.y < 0 ||
-              next.x >= cols ||
-              next.y >= rows ||
-              visited.has(id(next))
-            )
-              continue;
-            const pos = center(next);
-            if (blocked(pos.x, pos.y, CONFIG.teacherRadius, true)) continue;
-            visited.set(id(next), node);
-            queue.push(next);
+            const x = node.x + dx,
+              y = node.y + dy,
+              key = y * 1024 + x;
+            if (visited.has(key) || blocked(x, y, radius, true)) continue;
+            visited.add(key);
+            queue.push({ x, y, parent: node });
           }
         }
-        if (!reached) return [];
-        const result = [];
-        for (
-          let node = reached;
-          visited.get(id(node)) !== null;
-          node = visited.get(id(node))
-        )
-          result.unshift(center(node));
-        return result;
+        return [];
+      }
+      function advancePatrol(t) {
+        const route = PATROLS[t.map];
+        if (t.waypoint === 0) {
+          t.map = t.map === "2" ? "1" : "2";
+          Object.assign(t, PATROLS[t.map][0]);
+          t.direction = 1;
+        } else if (t.waypoint === route.length - 1) {
+          t.direction = -1;
+        }
+        t.waypoint += t.direction;
+        t.path = [];
       }
       function updateTeacher(dt) {
         const t = game.teacher,
           p = game.player;
-        if (game.elapsed - game.yardEnteredAt < 5) {
-          t.mode = "WAIT";
+        const range =
+          t.mode === "CHASE" ? CONFIG.loseRadius : CONFIG.detectionRadius;
+        const seen =
+          t.map === game.map &&
+          game.elapsed >= p.invincibleUntil &&
+          Math.hypot(t.x - p.x, t.y - p.y) <= range &&
+          lineClear(t, p);
+        const mode = seen ? "CHASE" : "PATROL";
+        if (mode !== t.mode) {
+          if (seen) t.alertUntil = game.elapsed + 0.4;
+          t.mode = mode;
+          t.path = [];
+        }
+        const goal = seen ? p : PATROLS[t.map][t.waypoint];
+        if (!seen && Math.hypot(goal.x - t.x, goal.y - t.y) < 4) {
+          advancePatrol(t);
           return;
         }
-        if (t.mode === "WAIT") t.mode = "PATROL";
-        if (game.elapsed >= t.emotionUntil) t.emotion = "normal";
-        const seen = game.elapsed >= p.invincibleUntil && teacherSeesPlayer();
-        if (seen) {
-          if (t.mode !== "CHASE") t.alertUntil = game.elapsed + 0.4;
-          if (t.mode !== "CHASE") {
-            t.path = [];
-            t.repath = 0;
-          }
-          t.mode = "CHASE";
-          t.lastSeen = { x: p.x, y: p.y };
-          t.emotion = "normal";
-        } else if (t.mode === "CHASE") {
-          t.mode = "SEARCH";
-          t.searchWait = 1.2;
-          t.emotion = "lost";
-          t.emotionUntil = game.elapsed + 2;
-          t.path = [];
-          t.repath = 0;
-        }
-        if (t.mode === "SEARCH" && game.elapsed >= t.emotionUntil) {
-          t.mode = "PATROL";
-          t.path = [];
-          t.repath = 0;
-        }
-        let goal =
-          t.mode === "CHASE"
-            ? p
-            : t.mode === "SEARCH"
-              ? t.lastSeen
-              : PATROLS[game.map][t.waypoint];
-        if (!goal) {
-          t.mode = "PATROL";
-          goal = PATROLS[game.map][t.waypoint];
-        }
-        const distance = Math.hypot(goal.x - t.x, goal.y - t.y);
-        if (
-          t.mode === "SEARCH" &&
-          (distance < 18 || (!t.path.length && t.repath > 0))
-        ) {
-          t.searchWait -= dt;
-          if (t.searchWait <= 0 && game.elapsed >= t.emotionUntil) {
-            t.mode = "PATROL";
-            t.path = [];
-            t.repath = 0;
-          }
-        }
-        if (t.mode === "PATROL" && distance < 10) {
-          t.waypoint = (t.waypoint + 1) % PATROLS[game.map].length;
-          goal = PATROLS[game.map][t.waypoint];
-          t.repath = 0;
-        }
-        t.repath -= dt;
-        if (t.repath <= 0) {
-          t.path = findPath(t, goal);
-          t.repath = 0.3;
-        }
+        if (seen) t.path = [p];
+        else if (!t.path.length) t.path = findPath(t, goal);
         const next = t.path[0];
-        if (next) {
-          const dx = next.x - t.x,
-            dy = next.y - t.y,
-            len = Math.hypot(dx, dy);
-          if (len < 5) t.path.shift();
-          else {
-            if (Math.abs(dx) > 1) t.facing = dx > 0 ? "right" : "left";
-            moveEntity(
-              t,
-              dx / len,
-              dy / len,
-              Math.min(CONFIG.walkSpeed, len / Math.max(dt, 0.001)),
-              dt,
-              CONFIG.teacherRadius,
-              true,
-            );
-          }
+        if (!next) return;
+        const dx = next.x - t.x,
+          dy = next.y - t.y,
+          len = Math.hypot(dx, dy);
+        if (len < 1) t.path.shift();
+        else {
+          if (Math.abs(dx) > 1) t.facing = dx > 0 ? "right" : "left";
+          moveEntity(
+            t,
+            dx / len,
+            dy / len,
+            Math.min(CONFIG.teacherSpeed, len / dt),
+            dt,
+            CONFIG.teacherRadius,
+            true,
+          );
         }
         if (
+          seen &&
           Math.hypot(t.x - p.x, t.y - p.y) <=
-          CONFIG.teacherRadius + CONFIG.playerRadius
+            CONFIG.teacherRadius + CONFIG.playerRadius
         )
           caught(performance.now() / 1000);
       }
@@ -1880,11 +1071,13 @@
               successUntil: 0,
               invincibleUntil: game.elapsed + CONFIG.invincibleDuration,
             });
-            Object.assign(game.teacher, {
+            const t = game.teacher;
+            const route = PATROLS[t.map];
+            Object.assign(t, route[route.length - 1], {
               mode: "PATROL",
-              lastSeen: null,
+              direction: -1,
+              waypoint: route.length - 2,
               path: [],
-              repath: 0,
             });
             snapCamera();
             game.phase = "playing";
@@ -1955,9 +1148,9 @@
       function teacherFrame() {
         const t = game.teacher;
         return teacherImages[
-          t.emotion === "caught"
+          t.mode === "RECOVER"
             ? "caught"
-            : t.mode === "WAIT"
+            : game.phase === "ready"
               ? "idle"
               : game.elapsed < t.alertUntil
                 ? "alert"
@@ -1968,7 +1161,7 @@
       }
       function view() {
         const map = MAPS[game.map],
-          w = 821 * 0.68,
+          w = CONFIG.width / 2,
           h = (w * CONFIG.height) / CONFIG.width;
         return {
           w,
@@ -2018,7 +1211,7 @@
       function drawMap(now) {
         const m = MAPS[game.map],
           v = view();
-        ctx.fillStyle = "#183655";
+        ctx.fillStyle = "#125448";
         ctx.fillRect(0, 0, CONFIG.width, CONFIG.height);
         ctx.save();
         ctx.translate(v.ox, v.oy);
@@ -2031,22 +1224,30 @@
         if (mapImages[game.map]?.naturalWidth)
           ctx.drawImage(mapImages[game.map], 0, 0, m.width, m.height);
         ctx.imageSmoothingEnabled = true;
-        drawActor(teacherFrame(), game.teacher, 31);
+        const near = nearestObject();
+        for (const obj of m.objects) {
+          if (obj.type === "quiz" && game.solved.has(obj.quizId)) continue;
+          const y = obj.y - 42 + Math.sin(now * 3) * 2;
+          ctx.fillStyle = "#522337";
+          ctx.fillRect(obj.x - 9, y - 10, 18, 19);
+          ctx.fillStyle = obj.type === "quiz" ? "#ffdf70" : "#a9f4d5";
+          ctx.fillRect(obj.x - 8, y - 9, 16, 16);
+          ctx.fillStyle = "#522337";
+          ctx.textAlign = "center";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText(
+            near === obj || obj.type !== "quiz" ? "E" : "?",
+            obj.x,
+            y + 4,
+          );
+        }
+        if (game.teacher.map === game.map)
+          drawActor(teacherFrame(), game.teacher, 31);
         ctx.save();
         if (game.elapsed < game.player.invincibleUntil)
           ctx.globalAlpha = Math.sin(now * 22) > 0.1 ? 0.45 : 1;
         drawActor(spriteFrame(), game.player, 29, jumpLift());
         ctx.restore();
-        const o = game.phase === "playing" ? nearestObject() : null;
-        if (o) {
-          ctx.font = "bold 10px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#fff6d3";
-          ctx.strokeStyle = "#274052";
-          ctx.lineWidth = 3;
-          ctx.strokeText("[E]", o.x, o.y - 32);
-          ctx.fillText("[E]", o.x, o.y - 32);
-        }
         ctx.restore();
       }
       function updateUI(now) {
@@ -2065,16 +1266,18 @@
           game.solved.has(q.id) ? q.digit : "?",
         ).join(" ");
         $("code-2").textContent = digits;
-        $("code-1").textContent = "";
-        $("bottom-code-2").textContent = digits;
-        $("bottom-code-1").textContent = "";
         $("floor-label").textContent = MAPS[game.map].name;
-        $("map-detail").textContent = `수집 ${game.solved.size}/3`;
+        $("map-detail").textContent = `수집 ${game.solved.size}/4`;
         for (const id of ["2", "1", "yard"]) {
-          $("route-" + id).classList.toggle("active", game.map === id);
+          $("route-" + id).classList.toggle(
+            "active",
+            game.map === id && !["password", "escaped"].includes(game.phase),
+          );
           $("route-" + id).classList.toggle(
             "done",
-            game.solved.has(QUIZZES.find((q) => q.floor === id).id),
+            id === "yard"
+              ? ["password", "escaped"].includes(game.phase)
+              : floorComplete(id),
           );
         }
         $("route-management").classList.toggle(
@@ -2085,8 +1288,25 @@
           "done",
           game.phase === "escaped",
         );
-        $("state-label").textContent = game.player.state;
-        $("ai-label").textContent = game.teacher.mode;
+        $("state-label").textContent =
+          game.elapsed < game.player.invincibleUntil
+            ? "무적"
+            : {
+                IDLE: "대기",
+                MOVE: game.player.running ? "달리기" : "걷기",
+                JUMP: "점프",
+                CAUGHT: "잡힘",
+                QUIZ_SUCCESS: "정답",
+              }[game.player.state];
+        $("ai-label").textContent =
+          game.teacher.map +
+          "층 · " +
+          { PATROL: "순찰", CHASE: "추격", RECOVER: "대기" }[game.teacher.mode];
+        $("stamina-meter").setAttribute(
+          "aria-valuenow",
+          game.player.stamina.toFixed(1),
+        );
+        $("hearts").setAttribute("aria-label", "하트 " + game.hearts + "개");
         $("stamina-bar").style.width =
           (game.player.stamina / CONFIG.staminaMax) * 100 + "%";
         $("pause-button").disabled = game.phase !== "playing";
@@ -2099,7 +1319,13 @@
             ? game.message
             : o
               ? o.label + " · E키로 확인"
-              : "WASD 이동 · Shift 달리기 · Space 점프 · E 상호작용";
+              : game.map === "yard"
+                ? "오른쪽 위 관리실에서 E를 누르세요."
+                : floorComplete(game.map)
+                  ? game.map === "2"
+                    ? "왼쪽 계단으로 이동하세요."
+                    : "오른쪽 출입구로 이동하세요."
+                  : "물음표에 다가가 E를 눌러 퀴즈를 풀어 보세요.";
       }
       function frame(timestamp) {
         const now = timestamp / 1000,
