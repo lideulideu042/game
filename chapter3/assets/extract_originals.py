@@ -3,9 +3,9 @@ from PIL import Image, ImageDraw
 from pathlib import Path
 from collections import deque
 import json,hashlib
-root=Path(__file__).resolve().parent.parent;out=root/'assets';S=Image.open(root/'62a13278-937f-483d-b1a3-7d4f2546dbeb.png').convert('RGBA');D=Image.open(root/'4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png').convert('RGBA');records=[]
+root=Path(__file__).resolve().parent.parent;out=root/'assets';S=Image.open(root/'originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png').convert('RGBA');D=Image.open(root/'originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png').convert('RGBA');records=[]
 def save(im,path,source,rect):
- p=out/path;p.parent.mkdir(parents=True,exist_ok=True);im.save(p);records.append({'file':'assets/'+str(path),'source':source,'crop':rect})
+ p=out/path;p.parent.mkdir(parents=True,exist_ok=True);im.save(p);records.append({'file':'assets/'+str(path),'source':'originals/'+source,'crop':rect})
 def teacher_sprite(path, rect):
     # The dotted contour is open. Treat the warm fur as foreground as well
     # as the line art, so the outside fill stops in the gaps between dots.
@@ -102,4 +102,4 @@ panel('yard',(8,698,829,932),strips=[
 ])
 panel('management',(847,647,1314,930),[((134,167,215,264),(16,231,87,270))])
 panel('success',(1330,645,1663,931))
-(out/'sources.json').write_text(json.dumps({'sources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob('*.png')},'assets':records},ensure_ascii=False,indent=2))
+(out/'sources.json').write_text(json.dumps({'sources':{str(p.relative_to(root).as_posix()):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob('originals/*.png')},'assets':records},ensure_ascii=False,indent=2))

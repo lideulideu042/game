@@ -1,12 +1,12 @@
 {
   "sources": {
-    "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png": "e70e5584b2b5f00bcc46ee6c7dcff7e4a9f884f239bf587293b53450f3501dba",
-    "62a13278-937f-483d-b1a3-7d4f2546dbeb.png": "446c67974cbe182961fab6a712692035440d31dc9a654886b69b2f169a05d5cb"
+    "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png": "e70e5584b2b5f00bcc46ee6c7dcff7e4a9f884f239bf587293b53450f3501dba",
+    "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png": "446c67974cbe182961fab6a712692035440d31dc9a654886b69b2f169a05d5cb"
   },
   "assets": [
     {
       "file": "assets/player/idle.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         100,
         220,
@@ -22,7 +22,7 @@
     },
     {
       "file": "assets/player/walk.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         445,
         218,
@@ -38,7 +38,7 @@
     },
     {
       "file": "assets/player/jump.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         790,
         216,
@@ -54,7 +54,7 @@
     },
     {
       "file": "assets/player/success.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         1120,
         218,
@@ -70,7 +70,7 @@
     },
     {
       "file": "assets/player/caught.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         1460,
         218,
@@ -86,7 +86,7 @@
     },
     {
       "file": "assets/teacher/idle.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         85,
         612,
@@ -103,7 +103,7 @@
     },
     {
       "file": "assets/teacher/patrol.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         435,
         612,
@@ -120,7 +120,7 @@
     },
     {
       "file": "assets/teacher/alert.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         755,
         612,
@@ -137,7 +137,7 @@
     },
     {
       "file": "assets/teacher/chase.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         1082,
         612,
@@ -154,7 +154,7 @@
     },
     {
       "file": "assets/teacher/caught.png",
-      "source": "62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
+      "source": "originals/62a13278-937f-483d-b1a3-7d4f2546dbeb.png",
       "crop": [
         1450,
         612,
@@ -171,7 +171,7 @@
     },
     {
       "file": "assets/maps/main.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         8,
         10,
@@ -197,7 +197,7 @@
     },
     {
       "file": "assets/maps/select.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         1107,
         12,
@@ -208,7 +208,7 @@
     },
     {
       "file": "assets/maps/rules.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         567,
         12,
@@ -219,7 +219,7 @@
     },
     {
       "file": "assets/maps/2f.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         8,
         394,
@@ -352,7 +352,7 @@
     },
     {
       "file": "assets/maps/1f.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         845,
         394,
@@ -461,7 +461,7 @@
     },
     {
       "file": "assets/maps/yard.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         8,
         698,
@@ -522,7 +522,7 @@
     },
     {
       "file": "assets/maps/management.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         847,
         647,
@@ -548,7 +548,7 @@
     },
     {
       "file": "assets/maps/success.png",
-      "source": "4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
+      "source": "originals/4dac1fa0-f659-45b1-9ed6-fb29a88c4509.png",
       "crop": [
         1330,
         645,
