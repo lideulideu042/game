@@ -1,5 +1,5 @@
 // 타이머 설정
-const gameDuration = 90 * 1000;
+const gameDuration = 80 * 1000;
 
 let gameStartTime = null;
 let remainingTime = gameDuration;
