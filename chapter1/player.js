@@ -574,9 +574,9 @@ export function updatePlayer(
 
         // 눈사람 좌우만 40px씩 줄인 히트박스
         const snowHitbox = {
-            x: snow.x + 40,
+            x: snow.x + 80,
             y: snow.y,
-            width: snow.width - 80,
+            width: snow.width - 120,
             height: snow.height
         };
 
