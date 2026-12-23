@@ -1,0 +1,96 @@
+name: Browser regression check (isolated branch)
+on:
+  push:
+    branches: [test/chapter-select-original-art]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tools
+        run: |
+          npm install --prefix /tmp/game-test playwright
+          cd /tmp/game-test && npx playwright install --with-deps chromium
+      - name: Check real browser layout and links
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" &
+          mkdir -p /tmp/game-test/screens
+          cat > /tmp/game-test/check.cjs <<'JS'
+          const {chromium} = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']});
+            const page = await browser.newPage();
+            const root = 'http://127.0.0.1:8765/';
+            for (const [width,height] of [[1366,650],[1366,768],[1920,1080],[1440,900],[1280,720]]) {
+              await page.setViewportSize({width,height});
+              await page.goto(root);
+              await page.waitForURL('**/main.html');
+              for (const scene of ['home','select']) {
+                if(scene==='select') await page.getByRole('button',{name:'게임 시작',exact:true}).click();
+                const img = page.locator('#'+scene+' > img').first();
+                await img.evaluate(e => e.decode());
+                if(scene==='select') {
+                  const arts=await page.locator('.chapter-art').evaluateAll(async imgs=>{
+                    await Promise.all(imgs.map(i=>i.decode()));
+                    return imgs.map(i=>({loaded:i.naturalWidth>0,fit:getComputedStyle(i).objectFit,rendering:getComputedStyle(i).imageRendering}));
+                  });
+                  assert.equal(arts.length,3);
+                  assert.ok(arts.every(i=>i.loaded&&i.fit==='contain'&&i.rendering==='auto'));
+                  console.log('ART PASS',JSON.stringify(arts));
+                }
+                const result = await img.evaluate(e => {
+                  const b=e.getBoundingClientRect();
+                  return {width:b.width,height:b.height,x:b.x,y:b.y,ratio:e.naturalWidth/e.naturalHeight, viewport: [innerWidth,innerHeight]};
+                });
+                assert.ok(Math.abs(result.width/result.height-result.ratio)<.005,JSON.stringify(result));
+                assert.ok(result.x>=-.5 && result.y>=-.5 && result.x+result.width<=width+.5 && result.y+result.height<=height+.5,JSON.stringify(result));
+                await page.screenshot({path:'/tmp/game-test/screens/'+scene+'-'+width+'x'+height+'.png'});
+                console.log(scene,width,height,result);
+              }
+              await page.getByRole('button',{name:'시작 화면으로'}).click();
+            }
+            await page.setViewportSize({width:1366,height:650});
+            for (const [n,path] of [[1,'chapter1/chapter1.html'],[2,'chapter2.html'],[3,'chapter3/chapter3.html']]) {
+              await page.goto(root+'main.html#chapters');
+              await page.locator('.ch'+n).click();
+              if(n===2 && await page.locator('#webgl-warning').isVisible()) {
+                console.log('WebGL unavailable; warning shown');
+                await page.getByRole('link',{name:'그래도 게임 열기'}).click();
+              }
+              await page.waitForURL(root+path);
+              console.log('Navigation PASS',n,page.url());
+              if(n===1) await page.locator('#gameCanvas').waitFor({state:'visible'});
+              if(n===2) {
+                await page.getByRole('button',{name:'게임 시작',exact:true}).waitFor({state:'visible'});
+                const errors = [];
+                page.on('pageerror', e=>errors.push(e.message));
+                await page.getByRole('button',{name:'게임 시작',exact:true}).click();
+                await page.waitForFunction(()=>document.querySelector('.hud').classList.contains('ready'),{},{timeout:20000});
+                await page.waitForFunction(()=>document.querySelector('#timer').textContent!=='01:00',{},{timeout:15000});
+                assert.deepEqual(errors,[]);
+                console.log('Chapter 2 gameplay started and timer advanced');
+              }
+              if(n===3) {
+                await page.locator('#play-button').click({timeout:30000});
+                await page.locator('#game').waitFor({state:'visible'});
+                await page.getByRole('link',{name:'챕터 선택'}).first().click();
+                await page.waitForURL('**/main.html#chapters');
+              }
+              await page.screenshot({path:'/tmp/game-test/screens/chapter-'+n+'.png'});
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/game-test/check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screens
+          path: /tmp/game-test/screens/
