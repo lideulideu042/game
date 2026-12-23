@@ -9,28 +9,43 @@
       * {
         box-sizing: border-box;
       }
+      html {
+        height: 100%;
+        background: #243570;
+      }
       body {
         margin: 0;
-        background: center / cover url("chapter3/assets/maps/select.png");
+        min-height: 100%;
+        overflow: hidden;
       }
       main {
+        position: relative;
         display: grid;
+        width: 100%;
+        height: 100vh;
         height: 100dvh;
         place-items: center;
-        justify-content: center;
         overflow: hidden;
-        backdrop-filter: blur(12px);
+        /* Extend the winter palette without stretching or duplicating the art. */
+        background:
+          radial-gradient(circle at 22px 18px, #ffffffaa 0 1px, transparent 2px) 0 0 / 104px 92px,
+          radial-gradient(circle at 71px 64px, #fff2ce99 0 1px, transparent 2px) 0 0 / 144px 116px,
+          linear-gradient(#243570 0%, #283e80 35%, #6289d5 68%, #cadcf9 86%, #e9f2ff 100%);
       }
       .scene {
         position: relative;
-        width: min(102.9vw, 183dvh);
+        width: min(100%, calc(100vh * var(--scale)));
+        width: min(100%, calc(100dvh * var(--scale)));
+        aspect-ratio: var(--ratio);
+        isolation: isolate;
       }
-      #home {
-        width: min(100vw, 178dvh);
-      }
+      #home { --ratio: 544 / 307; --scale: 1.7719869707; }
+      #select { --ratio: 556 / 304; --scale: 1.8289473684; }
       .scene > img:first-child {
         display: block;
         width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
       /* The desk is part of the background. Mask only its area. */
       .desk-cover {
@@ -74,14 +89,14 @@
         border-radius: 12px;
       }
       .start {
-        left: 32%;
-        top: 62%;
-        width: 40%;
-        height: 22%;
+        left: 32.5%;
+        top: 64%;
+        width: 38.5%;
+        height: 19%;
       }
       .chapter {
         top: 26%;
-        width: 26.6%;
+        width: 26.1%;
         height: 55%;
         border-radius: 14%;
       }
@@ -89,14 +104,49 @@
         box-shadow: inset 0 0 1.5vw #ffbd32;
       }
       .ch1 {
-        left: 8.3%;
+        left: 8.7%;
       }
       .ch2 {
-        left: 36.6%;
+        left: 37%;
       }
       .ch3 {
         left: 64.8%;
-        width: 27.6%;
+        width: 28%;
+      }
+      .local-notice {
+        position: fixed;
+        z-index: 2;
+        inset: 0 0 auto;
+        margin: 0;
+        padding: 6px 12px;
+        color: #fff;
+        background: #172c58;
+        font-size: 12px;
+        text-align: center;
+      }
+      .local-notice a { color: #ffedb2; }
+      dialog {
+        max-width: min(460px, calc(100% - 32px));
+        color: #351f44;
+        background: #fff3dc;
+        border: 3px solid #b62255;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 6px #46153a;
+      }
+      dialog::backdrop { background: #13234bbb; }
+      dialog h2 { margin: 0 0 12px; font-size: 20px; }
+      dialog p { line-height: 1.65; font-size: 15px; }
+      .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .dialog-actions button, .dialog-actions a {
+        background: #b62255;
+        color: #fff9df;
+        border: 2px solid #ffdda0;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
       }
       [hidden] {
         display: none !important;
@@ -123,17 +173,17 @@
           alt="챕터1의 기존 하얀 캐릭터"
         /><a
           class="hit chapter ch1"
-          href="chapter1/chapter1.html"
+          href="./chapter1/chapter1.html"
           aria-label="챕터 1 교실 탈출"
           >챕터1</a
         ><a
           class="hit chapter ch2"
-          href="chapter2.html"
+          href="./chapter2.html"
           aria-label="챕터 2 복도 탈출"
           >챕터2</a
         ><a
           class="hit chapter ch3"
-          href="chapter3/chapter3.html"
+          href="./chapter3/chapter3.html"
           aria-label="챕터 3 야자 탈출"
           >챕터3</a
         >
@@ -141,15 +191,50 @@
         <button id="back" class="back">시작 화면으로</button>
       </section>
     </main>
+    <p id="local-notice" class="local-notice" hidden>
+      HTML 파일을 직접 열면 챕터 1의 JavaScript 모듈이 차단될 수 있어요.
+      <a href="https://lideulideu042.github.io/game/main.html#chapters">웹에서 게임 열기</a> 또는 로컬 웹 서버에서 실행해 주세요.
+    </p>
+    <dialog id="webgl-warning" aria-labelledby="webgl-title">
+      <h2 id="webgl-title">챕터 2 실행 환경 확인</h2>
+      <p>현재 브라우저에서 3D 그래픽(WebGL)을 초기화하지 못했어요.
+        게임 시작 후 검은 화면이 나올 수 있습니다.
+        Chrome 또는 Edge 최신 버전과 그래픽 가속 설정을 확인해 주세요.</p>
+      <div class="dialog-actions">
+        <form method="dialog"><button type="submit">챕터 선택으로</button></form>
+        <a href="./chapter2.html">그래도 게임 열기</a>
+      </div>
+    </dialog>
     <script>
       function render() {
         const select = location.hash === "#chapters";
         document.getElementById("home").hidden = select;
         document.getElementById("select").hidden = !select;
+        document.getElementById("local-notice").hidden =
+          !select || location.protocol !== "file:";
       }
       document.getElementById("start").onclick = () =>
         (location.hash = "chapters");
       document.getElementById("back").onclick = () => (location.hash = "");
+      // Chapter 2 uses Three.js/WebGL. Warn only on an actual failed probe.
+      document.querySelector(".ch2").addEventListener("click", (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey) return;
+        const probe = document.createElement("canvas");
+        let gl = null;
+        try {
+          gl = probe.getContext("webgl2") || probe.getContext("webgl");
+        } catch (_) { /* Browser or GPU rejected the request. */ }
+        if (gl) {
+          gl.getExtension("WEBGL_lose_context")?.loseContext();
+          return;
+        }
+        const warning = document.getElementById("webgl-warning");
+        if (typeof warning.showModal === "function") {
+          event.preventDefault();
+          warning.showModal();
+        }
+      });
       addEventListener("hashchange", render);
       render();
     </script>
