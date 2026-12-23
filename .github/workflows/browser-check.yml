@@ -58,7 +58,16 @@ jobs:
               await page.waitForURL(root+path);
               console.log('Navigation PASS',n,page.url());
               if(n===1) await page.locator('#gameCanvas').waitFor({state:'visible'});
-              if(n===2) await page.getByRole('button',{name:'게임 시작',exact:true}).waitFor({state:'visible'});
+              if(n===2) {
+                await page.getByRole('button',{name:'게임 시작',exact:true}).waitFor({state:'visible'});
+                const errors = [];
+                page.on('pageerror', e=>errors.push(e.message));
+                await page.getByRole('button',{name:'게임 시작',exact:true}).click();
+                await page.waitForFunction(()=>document.querySelector('.hud').classList.contains('ready'),{},{timeout:20000});
+                await page.waitForFunction(()=>document.querySelector('#timer').textContent!=='01:00',{},{timeout:15000});
+                assert.deepEqual(errors,[]);
+                console.log('Chapter 2 gameplay started and timer advanced');
+              }
               if(n===3) {
                 await page.locator('#play-button').click({timeout:30000});
                 await page.locator('#game').waitFor({state:'visible'});
