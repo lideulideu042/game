@@ -47,21 +47,43 @@
         height: 100%;
         object-fit: contain;
       }
-      /* The desk is part of the background. Mask only its area. */
-      .desk-cover {
+      /* Mask only the baked illustrations; the original cards and text remain. */
+      .art-cover, .chapter-art {
         position: absolute;
-        inset: 54% 70% 25% 13%;
-        background: linear-gradient(#ffefd7, #ffead3);
-        box-shadow: 0 0 4px 2px #ffecd6;
+        pointer-events: none;
       }
-      .white {
-        position: absolute;
-        left: 13.6%;
-        top: 50.6%;
-        width: 16%;
-        height: 29%;
+      .art-cover {
+        left: var(--x);
+        top: var(--y);
+        width: var(--w);
+        height: var(--h);
+        background: var(--paper);
+        box-shadow: 0 0 2px 1px var(--paper);
+        border-radius: 3px;
+      }
+      .art-cover.one {
+        --x: 13%; --y: 54%; --w: 17%; --h: 20%;
+        --paper: #ffefd5;
+      }
+      .art-cover.two {
+        --x: 40.4%; --y: 55.5%; --w: 19.4%; --h: 18%;
+        --paper: #fff0d5;
+      }
+      .art-cover.three {
+        --x: 71.7%; --y: 53%; --w: 14.8%; --h: 25.1%;
+        --paper: #feefd5;
+      }
+      .chapter-art {
+        top: 52.4%;
+        width: 23%;
+        height: 25%;
         object-fit: contain;
+        image-rendering: auto;
+        filter: none;
       }
+      .chapter-art.one { left: 10.1%; }
+      .chapter-art.two { left: 38.4%; }
+      .chapter-art.three { left: 67.4%; }
       .back {
         position: absolute;
         bottom: 2%;
@@ -164,14 +186,13 @@
         </button>
       </section>
       <section id="select" class="scene" hidden>
-        <img src="chapter3/assets/maps/select.png" alt="원본 챕터 선택 화면" /><span
-          class="desk-cover"
-        ></span
-        ><img
-          class="white"
-          src="chapter1/images/player/run1.png"
-          alt="챕터1의 기존 하얀 캐릭터"
-        /><a
+        <img src="chapter3/assets/maps/select.png" alt="원본 챕터 선택 화면" /><span class="art-cover one" aria-hidden="true"></span>
+        <span class="art-cover two" aria-hidden="true"></span>
+        <span class="art-cover three" aria-hidden="true"></span>
+        <img class="chapter-art one" src="assets/chapter-select/chapter-1.webp" alt="챕터 1 크리스마스 캐릭터" />
+        <img class="chapter-art two" src="assets/chapter-select/chapter-2.webp" alt="챕터 2 크리스마스 토끼 캐릭터" />
+        <img class="chapter-art three" src="assets/chapter-select/chapter-3.webp" alt="챕터 3 크리스마스 고양이 캐릭터" />
+        <a
           class="hit chapter ch1"
           href="./chapter1/chapter1.html"
           aria-label="챕터 1 교실 탈출"
@@ -240,3 +261,4 @@
     </script>
   </body>
 </html>
+
